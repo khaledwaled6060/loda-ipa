@@ -63,6 +63,7 @@ export async function fetchJson(
       method,
       headers: {
         accept: 'application/json',
+        connection: 'close',
         'user-agent': 'LodaCatalogBuilder/1.0 (+https://github.com/)',
         ...headers,
       },

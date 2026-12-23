@@ -89,7 +89,7 @@ async function probeUrl(fetchImpl, url, timeoutMs) {
     let response = await fetchWithTimeout(
       fetchImpl,
       url,
-      { method: 'HEAD', headers: { 'user-agent': 'LodaFeedValidator/1.0' } },
+      { method: 'HEAD', headers: { 'user-agent': 'LodaFeedValidator/1.0', connection: 'close' } },
       timeoutMs,
     );
     // Some CDNs reject HEAD; retry with a one-byte range request and cancel the body.
@@ -104,7 +104,11 @@ async function probeUrl(fetchImpl, url, timeoutMs) {
         url,
         {
           method: 'GET',
-          headers: { 'user-agent': 'LodaFeedValidator/1.0', range: 'bytes=0-0' },
+          headers: {
+            'user-agent': 'LodaFeedValidator/1.0',
+            range: 'bytes=0-0',
+            connection: 'close',
+          },
         },
         timeoutMs,
       );
@@ -127,7 +131,7 @@ async function verifyRemoteSha256(fetchImpl, url, expected, timeoutMs) {
     const response = await fetchWithTimeout(
       fetchImpl,
       url,
-      { method: 'GET', headers: { 'user-agent': 'LodaFeedValidator/1.0' } },
+      { method: 'GET', headers: { 'user-agent': 'LodaFeedValidator/1.0', connection: 'close' } },
       timeoutMs,
     );
     if (!response.ok) return { ok: false, reason: `HTTP ${response.status}` };

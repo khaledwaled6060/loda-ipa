@@ -96,7 +96,11 @@ export function createIconResolver({
     const timer = setTimeout(() => controller.abort(), timeoutMs);
     try {
       const response = await fetchImpl(parsed.toString(), {
-        headers: { accept: 'image/png,image/jpeg,image/webp,image/gif;q=0.9,*/*;q=0.1', 'user-agent': 'LodaCatalogBuilder/1.0' },
+        headers: {
+          accept: 'image/png,image/jpeg,image/webp,image/gif;q=0.9,*/*;q=0.1',
+          connection: 'close',
+          'user-agent': 'LodaCatalogBuilder/1.0',
+        },
         redirect: 'follow',
         signal: controller.signal,
       });
