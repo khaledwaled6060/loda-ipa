@@ -13,7 +13,7 @@ export class SourceError extends Error {
 }
 
 function describeNetworkError(error) {
-  if (error?.name === 'AbortError') return 'انتهت مهلة الاتصال';
+  if (error?.name === 'AbortError' || error?.name === 'TimeoutError') return 'انتهت مهلة الاتصال';
   const code = error?.cause?.code || error?.code;
   const map = {
     ENOTFOUND: 'تعذّر العثور على الخادم (DNS)',
@@ -56,20 +56,31 @@ export async function fetchJson(
   }
 
   const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  let timer;
+  const timeout = new Promise((_, reject) => {
+    timer = setTimeout(() => {
+      controller.abort();
+      const error = new Error('انتهت مهلة الاتصال');
+      error.name = 'TimeoutError';
+      reject(error);
+    }, timeoutMs);
+  });
   let response;
   try {
-    response = await fetchImpl(parsed.toString(), {
-      method,
-      headers: {
-        accept: 'application/json',
-        connection: 'close',
-        'user-agent': 'LodaCatalogBuilder/1.0 (+https://github.com/)',
-        ...headers,
-      },
-      redirect: 'follow',
-      signal: controller.signal,
-    });
+    response = await Promise.race([
+      fetchImpl(parsed.toString(), {
+        method,
+        headers: {
+          accept: 'application/json',
+          connection: 'close',
+          'user-agent': 'LodaCatalogBuilder/1.0 (+https://github.com/)',
+          ...headers,
+        },
+        redirect: 'follow',
+        signal: controller.signal,
+      }),
+      timeout,
+    ]);
   } catch (error) {
     throw new SourceError(
       `تعذّر الاتصال بـ${label} (${describeNetworkError(error)}). تحقّق من اتصالك بالإنترنت أو أعد المحاولة لاحقًا.`,

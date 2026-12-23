@@ -83,8 +83,10 @@ async function main() {
     verifySha256: options.verifySha256,
     logger: (line) => console.log(line),
   });
-  process.stdout.write(renderReport(report));
-  if (!report.ok) process.exitCode = 1;
+  const output = renderReport(report);
+  await new Promise((resolve) => process.stdout.write(output, resolve));
+  // إنهاء صريح حتى لا تؤخر اتصالات keep-alive الخاملة من فحوص الروابط خروج الأمر.
+  process.exit(report.ok ? 0 : 1);
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

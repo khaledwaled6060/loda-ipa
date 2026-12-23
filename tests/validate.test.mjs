@@ -99,6 +99,37 @@ test('الوضع الشبكي يتخطى الروابط التجريبية ال�
   }
 });
 
+test('المهلة تعمل حتى لو تجاهل fetch إشارة الإلغاء', async () => {
+  const master = structuredClone(await readCatalog('loda-master.json'));
+  master.meta.baseUrl = 'https://cdn.example.org/loda';
+  const built = buildAllFeeds(master, { env: {} });
+  const dir = await mkdtemp(path.join(os.tmpdir(), 'loda-timeout-'));
+  try {
+    await cp(new URL('../catalog/', import.meta.url), path.join(dir, 'catalog'), { recursive: true });
+    await writeFile(path.join(dir, 'catalog', 'loda-master.json'), JSON.stringify(built.master, null, 2));
+    await writeFile(path.join(dir, 'catalog', 'loda-altstore.json'), JSON.stringify(built.altstore, null, 2));
+    await writeFile(
+      path.join(dir, 'catalog', 'loda-feather-esign.json'),
+      JSON.stringify(built.featherEsign, null, 2),
+    );
+    const neverSettles = () => new Promise(() => {});
+    const started = Date.now();
+    const result = await validateFeeds({
+      root: dir,
+      env: {},
+      online: true,
+      fetchImpl: neverSettles,
+      timeoutMs: 25,
+    });
+    assert.ok(Date.now() - started < 5000, 'يجب أن تنتهي المهلة دون انتظار وعد لا يُحل أبدًا');
+    assert.equal(result.ok, false);
+    assert.equal(result.stats.onlineFailed, result.stats.onlineChecked);
+    assert.ok(result.errors.some((error) => /انتهت مهلة الاتصال/.test(error.message)));
+  } finally {
+    await rm(dir, { recursive: true, force: true });
+  }
+});
+
 test('الوضع الشبكي يفحص الروابط الحقيقية ويفشل عند 404', async () => {
   const master = structuredClone(await readCatalog('loda-master.json'));
   const baseUrl = 'https://cdn.example.org/loda';

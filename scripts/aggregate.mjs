@@ -358,9 +358,8 @@ async function main() {
   try {
     options = parseAggregateArgs(process.argv.slice(2));
   } catch (error) {
-    console.error(`✖ ${error.message}`);
-    process.exitCode = 1;
-    return;
+    await new Promise((resolve) => process.stderr.write(`✖ ${error.message}\n`, resolve));
+    process.exit(1);
   }
   if (options.help) {
     console.log(HELP);
@@ -372,11 +371,15 @@ async function main() {
       baseUrl: options.baseUrl,
       logger: (line) => console.log(line),
     });
-    process.stdout.write(renderAggregateReport(result));
-    if (!result.ok) process.exitCode = 1;
+    const output = renderAggregateReport(result);
+    await new Promise((resolve) => process.stdout.write(output, resolve));
+    // إنهاء صريح حتى لا تؤخر اتصالات المصادر الخاملة خروج الأمر.
+    process.exit(result.ok ? 0 : 1);
   } catch (error) {
-    console.error(`✖ فشل التجميع:\n${error.message}`);
-    process.exitCode = 1;
+    await new Promise((resolve) =>
+      process.stderr.write(`✖ فشل التجميع:\n${error.message}\n`, resolve),
+    );
+    process.exit(1);
   }
 }
 

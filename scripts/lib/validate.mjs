@@ -76,9 +76,22 @@ export function isPlaceholderUrl(url) {
 
 async function fetchWithTimeout(fetchImpl, url, options, timeoutMs) {
   const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  let timer;
+  // Race against a real timer as well as aborting: custom fetch implementations
+  // (and some proxies) may ignore AbortSignal, and a probe must still time out.
+  const timeout = new Promise((_, reject) => {
+    timer = setTimeout(() => {
+      controller.abort();
+      const error = new Error('انتهت مهلة الاتصال');
+      error.name = 'TimeoutError';
+      reject(error);
+    }, timeoutMs);
+  });
   try {
-    return await fetchImpl(url, { ...options, signal: controller.signal, redirect: 'follow' });
+    return await Promise.race([
+      fetchImpl(url, { ...options, signal: controller.signal, redirect: 'follow' }),
+      timeout,
+    ]);
   } finally {
     clearTimeout(timer);
   }
@@ -121,7 +134,9 @@ async function probeUrl(fetchImpl, url, timeoutMs) {
     if (response.status >= 200 && response.status < 400) return { ok: true, status: response.status };
     return { ok: false, reason: `HTTP ${response.status}` };
   } catch (error) {
-    if (error?.name === 'AbortError') return { ok: false, reason: 'انتهت مهلة الاتصال' };
+    if (error?.name === 'AbortError' || error?.name === 'TimeoutError') {
+      return { ok: false, reason: 'انتهت مهلة الاتصال' };
+    }
     return { ok: false, reason: `تعذّر الاتصال (${error?.cause?.code || error?.message || 'خطأ شبكة'})` };
   }
 }
@@ -141,7 +156,9 @@ async function verifyRemoteSha256(fetchImpl, url, expected, timeoutMs) {
     const actual = hash.digest('hex');
     return { ok: actual === expected, actual };
   } catch (error) {
-    if (error?.name === 'AbortError') return { ok: false, reason: 'انتهت مهلة تنزيل الملف' };
+    if (error?.name === 'AbortError' || error?.name === 'TimeoutError') {
+      return { ok: false, reason: 'انتهت مهلة تنزيل الملف' };
+    }
     return { ok: false, reason: `تعذّر تنزيل الملف (${error?.cause?.code || error?.message || 'خطأ شبكة'})` };
   }
 }

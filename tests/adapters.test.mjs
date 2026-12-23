@@ -299,6 +299,14 @@ test('fetchJson يرفض العناوين غير الصالحة ويرسل أخ�
       }),
     (error) => error instanceof SourceError && /انتهت مهلة الاتصال/.test(error.message),
   );
+  await assert.rejects(
+    () =>
+      fetchJson('https://api.example.org/x', {
+        fetchImpl: () => new Promise(() => {}),
+        timeoutMs: 15,
+      }),
+    (error) => error instanceof SourceError && /انتهت مهلة الاتصال/.test(error.message),
+  );
 });
 
 test('runAdapter يرفض الأنواع غير المعروفة برسالة عربية', async () => {
