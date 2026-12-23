@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0A1120"/><stop offset="0.55" stop-color="#172841"/><stop offset="1" stop-color="#2A4366"/></linearGradient>
+    <radialGradient id="glow" cx="0.8" cy="0.14" r="0.7"><stop offset="0" stop-color="#6FE7DB" stop-opacity="0.32"/><stop offset="1" stop-color="#6FE7DB" stop-opacity="0"/></radialGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE08A"/><stop offset="1" stop-color="#F2A93B"/></linearGradient>
+    <linearGradient id="coral" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF9E7A"/><stop offset="1" stop-color="#E45336"/></linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="170%" height="170%"><feDropShadow dx="0" dy="16" stdDeviation="14" flood-color="#030811" flood-opacity="0.55"/></filter>
+    
+  <pattern id="stars" width="76" height="76" patternUnits="userSpaceOnUse">
+    <polygon points="38.00,16.72 41.20,30.28 53.05,22.95 45.72,34.80 59.28,38.00 45.72,41.20 53.05,53.05 41.20,45.72 38.00,59.28 34.80,45.72 22.95,53.05 30.28,41.20 16.72,38.00 30.28,34.80 22.95,22.95 34.80,30.28" fill="#FFFFFF" fill-opacity="0.04"/>
+  </pattern>
+  </defs>
+  <rect width="512" height="512" fill="url(#bg)"/>
+  <rect width="512" height="512" fill="url(#glow)"/>
+  <rect width="512" height="512" fill="url(#stars)"/>
+  <!-- blueprint grid -->
+  <g fill="#8FB6E8" fill-opacity="0.18">
+    <circle cx="112" cy="140" r="4"/><circle cx="152" cy="140" r="4"/><circle cx="112" cy="180" r="4"/><circle cx="152" cy="180" r="4"/>
+    <circle cx="360" cy="372" r="4"/><circle cx="400" cy="372" r="4"/><circle cx="360" cy="412" r="4"/><circle cx="400" cy="412" r="4"/>
+  </g>
+  <!-- angle arc -->
+  <path d="M132 404h262" fill="none" stroke="#6FE7DB" stroke-opacity="0.55" stroke-width="8" stroke-linecap="round"/>
+  <path d="M132 404V160" fill="none" stroke="#6FE7DB" stroke-opacity="0.25" stroke-width="8" stroke-linecap="round" stroke-dasharray="3 20"/>
+  <path d="M132 334a70 70 0 0 1 70 70" fill="none" stroke="#6FE7DB" stroke-width="10" stroke-linecap="round"/>
+  <!-- ruler -->
+  <g filter="url(#shadow)" transform="rotate(-42 256 256)">
+    <rect x="72" y="222" width="368" height="74" rx="22" fill="url(#gold)"/>
+    <rect x="72" y="222" width="368" height="74" rx="22" fill="none" stroke="#FFF3C7" stroke-opacity="0.48" stroke-width="3"/>
+    <g fill="#172841">
+      <rect x="112" y="222" width="9" height="34" rx="3"/><rect x="152" y="222" width="9" height="22" rx="3"/>
+      <rect x="192" y="222" width="9" height="34" rx="3"/><rect x="232" y="222" width="9" height="22" rx="3"/>
+      <rect x="272" y="222" width="9" height="34" rx="3"/><rect x="312" y="222" width="9" height="22" rx="3"/>
+      <rect x="352" y="222" width="9" height="34" rx="3"/>
+    </g>
+    <circle cx="402" cy="259" r="13" fill="#172841"/>
+  </g>
+  <!-- small coral plus -->
+  <g filter="url(#shadow)" transform="rotate(10 372 128)">
+    <rect x="342" y="110" width="60" height="36" rx="14" fill="url(#coral)"/>
+    <path d="M372 154v34M355 171h34" fill="none" stroke="#FFE1D5" stroke-width="10" stroke-linecap="round"/>
+  </g>
+  <polygon points="104.00,90.00 107.06,104.61 119.56,96.44 111.39,108.94 126.00,112.00 111.39,115.06 119.56,127.56 107.06,119.39 104.00,134.00 100.94,119.39 88.44,127.56 96.61,115.06 82.00,112.00 96.61,108.94 88.44,96.44 100.94,104.61" fill="#FFE08A"/>
+  <polygon points="424.00,378.00 426.49,389.99 436.73,383.27 430.01,393.51 442.00,396.00 430.01,398.49 436.73,408.73 426.49,402.01 424.00,414.00 421.51,402.01 411.27,408.73 417.99,398.49 406.00,396.00 417.99,393.51 411.27,383.27 421.51,389.99" fill="#6FE7DB"/>
+</svg>

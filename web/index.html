@@ -1,0 +1,917 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Loda | متجر لودا</title>
+    <meta
+      name="description"
+      content="متجر لودا: واجهة عربية أولًا لاستعراض تطبيقات iOS المصرّح بها، مع ثلاثة مغذيات JSON جاهزة لـ AltStore وSideStore وFeather وESign ودليل توقيع وتثبيت."
+    />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" content="#0B1017" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ar_AR" />
+    <meta property="og:site_name" content="Loda | متجر لودا" />
+    <meta property="og:title" content="Loda | متجر لودا" />
+    <meta
+      property="og:description"
+      content="تطبيقات مختارة بعناية، ومغذيات جاهزة لكل تطبيق تثبيت. ثلاث صيغ JSON، واجهة عربية بالكامل، وبحث فوري."
+    />
+    <!-- صورة المشاركة على العنوان المنشور عبر GitHub Pages. -->
+    <meta property="og:image" content="https://khaledwaled6060.github.io/loda-ipa/web/assets/og-card.png" />
+    <meta property="og:url" content="https://khaledwaled6060.github.io/loda-ipa/web/" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="icon" type="image/png" href="../catalog/assets/loda-icon.png" />
+    <link rel="apple-touch-icon" href="../catalog/assets/loda-icon.png" />
+    <link
+      rel="preload"
+      href="./assets/fonts/cairo-arabic.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="./assets/fonts/ibm-plex-sans-arabic-400-arabic.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="./assets/css/fonts.css" />
+    <link rel="stylesheet" href="./assets/css/base.css" />
+    <link rel="stylesheet" href="./assets/css/sections.css" />
+    <link rel="stylesheet" href="./assets/css/overlays.css" />
+    <script src="./js/theme-init.js"></script>
+    <script type="module" src="./js/app.js"></script>
+  </head>
+
+  <body>
+    <a class="skip-link" href="#main">تجاوز إلى المحتوى الرئيسي</a>
+
+    <!-- مكتبة الرموز الخطية (SVG sprite) — بلا أي طلبات خارجية -->
+    <svg class="svg-sprite" aria-hidden="true" focusable="false" width="0" height="0">
+      <symbol id="i-search" viewBox="0 0 24 24">
+        <circle cx="11" cy="11" r="7" />
+        <path d="m16.6 16.6 4.9 4.9" />
+      </symbol>
+      <symbol id="i-close" viewBox="0 0 24 24">
+        <path d="M6 6l12 12M18 6 6 18" />
+      </symbol>
+      <symbol id="i-sun" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="4" />
+        <path
+          d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"
+        />
+      </symbol>
+      <symbol id="i-moon" viewBox="0 0 24 24">
+        <path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z" />
+      </symbol>
+      <symbol id="i-menu" viewBox="0 0 24 24">
+        <path d="M4 7h16M4 12h16M4 17h16" />
+      </symbol>
+      <symbol id="i-arrow-left" viewBox="0 0 24 24">
+        <path d="M19 12H5M12 19l-7-7 7-7" />
+      </symbol>
+      <symbol id="i-arrow-up" viewBox="0 0 24 24">
+        <path d="M12 19V5M5 12l7-7 7 7" />
+      </symbol>
+      <symbol id="i-copy" viewBox="0 0 24 24">
+        <rect x="9" y="9" width="11" height="11" rx="2" />
+        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+      </symbol>
+      <symbol id="i-check" viewBox="0 0 24 24">
+        <path d="M20 6 9 17l-5-5" />
+      </symbol>
+      <symbol id="i-qr" viewBox="0 0 24 24">
+        <rect x="3" y="3" width="7" height="7" rx="1" />
+        <rect x="14" y="3" width="7" height="7" rx="1" />
+        <rect x="3" y="14" width="7" height="7" rx="1" />
+        <path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M20 20v.01M17 20h.01M20 17h.01" />
+      </symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24">
+        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+        <path d="m9 12 2 2 4-4" />
+      </symbol>
+      <symbol id="i-layers" viewBox="0 0 24 24">
+        <path d="M12 2 2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
+      </symbol>
+      <symbol id="i-sparkles" viewBox="0 0 24 24">
+        <path d="M12 3l1.9 4.9L18.8 9.8l-4.9 1.9L12 16.6l-1.9-4.9L5.2 9.8l4.9-1.9L12 3z" />
+        <path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15z" />
+      </symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9" />
+        <path d="M12 7v5l3.5 2" />
+      </symbol>
+      <symbol id="i-info" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9" />
+        <path d="M12 11v5M12 7.5v.01" />
+      </symbol>
+      <symbol id="i-link" viewBox="0 0 24 24">
+        <path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7" />
+        <path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7" />
+      </symbol>
+      <symbol id="i-download" viewBox="0 0 24 24">
+        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3" />
+      </symbol>
+      <symbol id="i-phone" viewBox="0 0 24 24">
+        <rect x="5" y="2" width="14" height="20" rx="3" />
+        <path d="M11 18h2" />
+      </symbol>
+      <symbol id="i-refresh" viewBox="0 0 24 24">
+        <path d="M23 4v6h-6M1 20v-6h6" />
+        <path d="M3.5 9a9 9 0 0 1 14.9-3.4L23 10M1 14l4.6 4.4A9 9 0 0 0 20.5 15" />
+      </symbol>
+      <symbol id="i-filter" viewBox="0 0 24 24">
+        <path d="M22 3H2l8 9.5V19l4 2v-8.5L22 3z" />
+      </symbol>
+      <symbol id="i-chevron-down" viewBox="0 0 24 24">
+        <path d="m6 9 6 6 6-6" />
+      </symbol>
+      <symbol id="i-code" viewBox="0 0 24 24">
+        <path d="m16 18 6-6-6-6M8 6l-6 6 6 6M14 4l-4 16" />
+      </symbol>
+      <symbol id="i-book" viewBox="0 0 24 24">
+        <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2zM22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+      </symbol>
+      <symbol id="i-lock" viewBox="0 0 24 24">
+        <rect x="4" y="11" width="16" height="10" rx="2" />
+        <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+      </symbol>
+      <symbol id="i-alert" viewBox="0 0 24 24">
+        <path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z" />
+        <path d="M12 9v4M12 17v.01" />
+      </symbol>
+      <symbol id="i-store" viewBox="0 0 24 24">
+        <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4H6zM3 6h18" />
+        <path d="M16 10a4 4 0 0 1-8 0" />
+      </symbol>
+      <symbol id="i-cpu" viewBox="0 0 24 24">
+        <rect x="6" y="6" width="12" height="12" rx="2" />
+        <rect x="9.5" y="9.5" width="5" height="5" rx="1" />
+        <path
+          d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"
+        />
+      </symbol>
+    </svg>
+
+    <header class="site-header" id="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="#top" aria-label="متجر لودا — العودة إلى الأعلى">
+          <img
+            class="brand-logo"
+            src="../catalog/assets/loda-icon.png"
+            width="44"
+            height="44"
+            alt=""
+          />
+          <span class="brand-text">
+            <span class="brand-name">لودا</span>
+            <span class="brand-latin">LODA</span>
+          </span>
+        </a>
+
+        <nav class="site-nav" id="site-nav" aria-label="التنقل الرئيسي">
+          <a href="#apps">التطبيقات</a>
+          <a href="#how">كيف تبدأ؟</a>
+          <a href="#feeds">المغذيات</a>
+          <a href="#signing">دليل التوقيع</a>
+        </nav>
+
+        <div class="header-actions">
+          <button
+            class="icon-btn theme-toggle"
+            id="theme-toggle"
+            type="button"
+            aria-label="تبديل إلى الوضع الفاتح"
+            title="تبديل المظهر"
+          >
+            <svg class="icon theme-icon theme-icon-moon" aria-hidden="true"><use href="#i-moon"></use></svg>
+            <svg class="icon theme-icon theme-icon-sun" aria-hidden="true"><use href="#i-sun"></use></svg>
+          </button>
+          <button
+            class="icon-btn nav-toggle"
+            id="nav-toggle"
+            type="button"
+            aria-label="فتح قائمة التنقل"
+            aria-controls="site-nav"
+            aria-expanded="false"
+          >
+            <svg class="icon" aria-hidden="true"><use href="#i-menu"></use></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <span id="top" class="anchor-alias" aria-hidden="true"></span>
+
+      <!-- ============================ البطل ============================ -->
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-backdrop" aria-hidden="true"></div>
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow">
+              <span class="pulse-dot" aria-hidden="true"></span>
+              متجر عربي أولًا · مغذيات iOS بصيغة JSON
+            </p>
+            <h1 id="hero-title">متجر <span class="grad-text">لودا</span></h1>
+            <p class="hero-tagline" id="hero-tagline">
+              تطبيقات مختارة بعناية، ومغذيات جاهزة لكل تطبيق تثبيت.
+            </p>
+            <p class="hero-desc" id="hero-desc">
+              واجهة عربية لاستعراض تطبيقات iOS المصرّح بها وتنظيمها، مع ثلاث صيغ JSON قابلة
+              للاستيراد في أدوات التثبيت الجانبي. الكتالوج الحالي تجريبي بالكامل وقابل للاستبدال
+              بمصادرك.
+            </p>
+            <div class="hero-cta">
+              <a class="btn btn-primary btn-lg" href="#apps">
+                <svg class="icon" aria-hidden="true"><use href="#i-store"></use></svg>
+                استعرض التطبيقات
+              </a>
+              <a class="btn btn-ghost btn-lg" href="#feeds">
+                <svg class="icon" aria-hidden="true"><use href="#i-link"></use></svg>
+                روابط المغذيات
+              </a>
+            </div>
+            <ul class="hero-chips" aria-label="أبرز المزايا">
+              <li class="chip">
+                <svg class="icon" aria-hidden="true"><use href="#i-phone"></use></svg>
+                <span id="hero-target">iPhone 13 · iOS 27.3.1</span>
+              </li>
+              <li class="chip">
+                <svg class="icon" aria-hidden="true"><use href="#i-layers"></use></svg>
+                3 صيغ مغذيات
+              </li>
+              <li class="chip">
+                <svg class="icon" aria-hidden="true"><use href="#i-search"></use></svg>
+                بحث عربي فوري
+              </li>
+            </ul>
+          </div>
+
+          <div class="hero-stage">
+            <div class="stage-glow" aria-hidden="true"></div>
+            <div class="stage-ring" aria-hidden="true"></div>
+
+            <div
+              class="device"
+              role="img"
+              aria-label="معاينة مصغّرة لواجهة متجر لودا على هاتف: شبكة تطبيقات مع شريط بحث"
+            >
+              <div class="device-screen">
+                <div class="device-status" aria-hidden="true">
+                  <span class="device-time">9:41</span>
+                  <span class="device-notch"></span>
+                  <span class="device-signal"><i></i><i></i><i></i></span>
+                </div>
+                <div class="mini-top">
+                  <div class="mini-brand">
+                    <img
+                      src="../catalog/assets/loda-icon.png"
+                      width="28"
+                      height="28"
+                      alt=""
+                    />
+                    <span>متجر لودا</span>
+                  </div>
+                  <span class="mini-avatar" aria-hidden="true">ل</span>
+                </div>
+                <div class="mini-search" aria-hidden="true">
+                  <svg class="icon"><use href="#i-search"></use></svg>
+                  <span>ابحث عن تطبيق أو وسم…</span>
+                </div>
+                <div class="mini-section-head">
+                  <span>مختارة لك</span>
+                  <span class="mini-pill">مميزة</span>
+                </div>
+                <div class="mini-grid" id="device-grid">
+                  <div class="mini-app">
+                    <img src="../catalog/assets/icons/miraqab.png" width="56" height="56" alt="" />
+                    <span>مِرقاب</span>
+                  </div>
+                  <div class="mini-app">
+                    <img src="../catalog/assets/icons/daftar.png" width="56" height="56" alt="" />
+                    <span>دَفتَر</span>
+                  </div>
+                  <div class="mini-app">
+                    <img src="../catalog/assets/icons/nuqla.png" width="56" height="56" alt="" />
+                    <span>نُقلة</span>
+                  </div>
+                  <div class="mini-app">
+                    <img src="../catalog/assets/icons/rattil.png" width="56" height="56" alt="" />
+                    <span>رَتِّل</span>
+                  </div>
+                  <div class="mini-app">
+                    <img src="../catalog/assets/icons/diyaa.png" width="56" height="56" alt="" />
+                    <span>ضِياء</span>
+                  </div>
+                  <div class="mini-app">
+                    <img src="../catalog/assets/icons/bustan.png" width="56" height="56" alt="" />
+                    <span>بُستان</span>
+                  </div>
+                </div>
+                <div class="mini-dock" aria-hidden="true">
+                  <span></span><span></span><span></span><span></span>
+                </div>
+              </div>
+            </div>
+
+            <div class="float-card float-feed">
+              <span class="float-icon" aria-hidden="true">
+                <svg class="icon"><use href="#i-check"></use></svg>
+              </span>
+              <div>
+                <strong>المغذيات جاهزة</strong>
+                <span>AltStore · SideStore · Feather</span>
+              </div>
+            </div>
+
+            <div class="float-card float-stat">
+              <span class="float-icon float-icon-mint" aria-hidden="true">
+                <svg class="icon"><use href="#i-layers"></use></svg>
+              </span>
+              <div>
+                <strong><span data-stat="versions">22</span> إصدارًا موثّقًا</strong>
+                <span>ضمن <span data-stat="apps">8</span> تطبيقات مختارة</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================ الأرقام ============================ -->
+      <section class="stats-band" aria-label="أرقام الكتالوج">
+        <div class="container stats-grid">
+          <div class="stat">
+            <span class="stat-value" data-stat="apps">—</span>
+            <span class="stat-label">تطبيقات في الكتالوج</span>
+          </div>
+          <div class="stat">
+            <span class="stat-value" data-stat="versions">—</span>
+            <span class="stat-label">إصدارات موثّقة</span>
+          </div>
+          <div class="stat">
+            <span class="stat-value" data-stat="categories">—</span>
+            <span class="stat-label">تصنيفات مختلفة</span>
+          </div>
+          <div class="stat">
+            <span class="stat-value">3</span>
+            <span class="stat-label">صيغ مغذيات جاهزة</span>
+          </div>
+          <div class="stat stat-wide">
+            <span class="stat-date">
+              <svg class="icon" aria-hidden="true"><use href="#i-clock"></use></svg>
+              <span data-stat="updated">—</span>
+            </span>
+            <span class="stat-label">آخر تحديث للمغذيات</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================ التنبيه ============================ -->
+      <section class="container notice-wrap" aria-label="تنبيه مهم">
+        <div class="notice" id="sample-notice" role="note">
+          <span class="notice-icon" aria-hidden="true">
+            <svg class="icon"><use href="#i-info"></use></svg>
+          </span>
+          <div class="notice-body">
+            <strong id="sample-notice-title">بيانات تجريبية — ليست تطبيقات حقيقية</strong>
+            <p id="disclaimer-text">
+              هذه النسخة كتالوج تجريبي: جميع التطبيقات والأسماء والمطورين وهمية لأغراض العرض،
+              وروابط التنزيل تشير إلى نطاق محجوز (example.invalid) ولا تحتوي ملفات IPA. استبدلها
+              بمصادر مصرّح بها فقط.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================ التطبيقات ============================ -->
+      <section class="section" id="apps" aria-labelledby="apps-title">
+        <div class="container">
+          <header class="section-head">
+            <div>
+              <p class="kicker">الكتالوج</p>
+              <h2 id="apps-title">تطبيقات مختارة بعناية</h2>
+              <p class="section-lead">
+                ابحث بالاسم أو الوسم أو المطوّر، وصفِّ النتائج حسب التصنيف. يتجاهل البحث التشكيل
+                وفروق الهمزات، ويعمل فورًا أثناء الكتابة.
+              </p>
+            </div>
+            <div class="result-count" id="result-count" aria-live="polite">جارٍ تحميل الكتالوج…</div>
+          </header>
+
+          <div class="featured-block" id="featured-block" hidden>
+            <div class="block-head">
+              <h3>
+                <svg class="icon" aria-hidden="true"><use href="#i-sparkles"></use></svg>
+                مميزة هذا الأسبوع
+              </h3>
+              <span class="block-hint">اختيارات المحرر</span>
+            </div>
+            <div class="featured-grid" id="featured-grid"></div>
+          </div>
+
+          <div class="catalog-toolbar">
+            <div class="toolbar" role="search">
+              <label class="search-box" for="app-search">
+                <svg class="icon search-icon" aria-hidden="true"><use href="#i-search"></use></svg>
+                <input
+                  id="app-search"
+                  type="search"
+                  placeholder="ابحث بالاسم، الوسم، المطوّر…"
+                  autocomplete="off"
+                  autocapitalize="off"
+                  spellcheck="false"
+                  enterkeyhint="search"
+                  aria-describedby="search-hint"
+                />
+                <button
+                  class="search-clear"
+                  id="search-clear"
+                  type="button"
+                  aria-label="مسح البحث"
+                  hidden
+                >
+                  <svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg>
+                </button>
+              </label>
+
+              <div class="toolbar-controls">
+                <label class="select-wrap" for="app-sort">
+                  <span class="sr-only">ترتيب النتائج</span>
+                  <select id="app-sort">
+                    <option value="curated">الترتيب المختار</option>
+                    <option value="newest">الأحدث تحديثًا</option>
+                    <option value="name">الاسم أبجديًا</option>
+                    <option value="versions">الأكثر إصدارات</option>
+                  </select>
+                  <svg class="icon select-chevron" aria-hidden="true">
+                    <use href="#i-chevron-down"></use>
+                  </svg>
+                </label>
+                <button
+                  class="filter-toggle"
+                  id="featured-toggle"
+                  type="button"
+                  aria-pressed="false"
+                >
+                  <svg class="icon" aria-hidden="true"><use href="#i-sparkles"></use></svg>
+                  المميزة فقط
+                </button>
+              </div>
+            </div>
+            <p id="search-hint" class="sr-only">
+              تظهر النتائج فورًا أثناء الكتابة، ويتجاهل البحث التشكيل وفروق الهمزات.
+            </p>
+            <div
+              class="category-chips"
+              id="category-chips"
+              role="group"
+              aria-label="تصفية حسب التصنيف"
+            ></div>
+          </div>
+
+          <div class="apps-state apps-loading" id="apps-loading" aria-hidden="true">
+            <div class="skeleton-card">
+              <span class="sk sk-icon"></span>
+              <span class="sk sk-title"></span>
+              <span class="sk sk-line"></span>
+              <span class="sk sk-line sk-short"></span>
+              <span class="sk sk-foot"></span>
+            </div>
+            <div class="skeleton-card">
+              <span class="sk sk-icon"></span>
+              <span class="sk sk-title"></span>
+              <span class="sk sk-line"></span>
+              <span class="sk sk-line sk-short"></span>
+              <span class="sk sk-foot"></span>
+            </div>
+            <div class="skeleton-card">
+              <span class="sk sk-icon"></span>
+              <span class="sk sk-title"></span>
+              <span class="sk sk-line"></span>
+              <span class="sk sk-line sk-short"></span>
+              <span class="sk sk-foot"></span>
+            </div>
+            <div class="skeleton-card">
+              <span class="sk sk-icon"></span>
+              <span class="sk sk-title"></span>
+              <span class="sk sk-line"></span>
+              <span class="sk sk-line sk-short"></span>
+              <span class="sk sk-foot"></span>
+            </div>
+            <div class="skeleton-card">
+              <span class="sk sk-icon"></span>
+              <span class="sk sk-title"></span>
+              <span class="sk sk-line"></span>
+              <span class="sk sk-line sk-short"></span>
+              <span class="sk sk-foot"></span>
+            </div>
+            <div class="skeleton-card">
+              <span class="sk sk-icon"></span>
+              <span class="sk sk-title"></span>
+              <span class="sk sk-line"></span>
+              <span class="sk sk-line sk-short"></span>
+              <span class="sk sk-foot"></span>
+            </div>
+          </div>
+
+          <div class="state-panel error-panel" id="apps-error" role="alert" hidden>
+            <span class="state-icon" aria-hidden="true">
+              <svg class="icon"><use href="#i-alert"></use></svg>
+            </span>
+            <h3>تعذّر تحميل الكتالوج</h3>
+            <p id="apps-error-text">
+              لم نتمكن من قراءة ملفات المغذيات. تأكد من أنك تفتح المتجر عبر خادم محلي أو موقع
+              منشور، وليس عبر file://.
+            </p>
+            <p class="state-hint">
+              جرّب من مجلد المشروع: <code dir="ltr">npm run serve</code> ثم افتح
+              <code dir="ltr">http://localhost:4173/web/</code>
+            </p>
+            <button class="btn btn-primary" id="apps-retry" type="button">
+              <svg class="icon" aria-hidden="true"><use href="#i-refresh"></use></svg>
+              إعادة المحاولة
+            </button>
+          </div>
+
+          <div class="state-panel empty-panel" id="apps-empty" hidden>
+            <span class="state-icon" aria-hidden="true">
+              <svg class="icon"><use href="#i-search"></use></svg>
+            </span>
+            <h3>لا توجد نتائج مطابقة</h3>
+            <p>
+              لم نعثر على تطبيقات تطابق بحثك أو التصنيف المحدد. جرّب كلمة أقصر، أو أزل التصفية،
+              أو ابحث باسم المطوّر.
+            </p>
+            <button class="btn btn-soft" id="reset-filters" type="button">
+              <svg class="icon" aria-hidden="true"><use href="#i-refresh"></use></svg>
+              إعادة ضبط البحث والتصفية
+            </button>
+          </div>
+
+          <div class="apps-grid" id="apps-grid"></div>
+
+          <noscript>
+            <p class="noscript">
+              يحتاج متجر لودا إلى تفعيل JavaScript لعرض الكتالوج والبحث الفوري. يمكنك دائمًا قراءة
+              الملفات مباشرة من مجلد catalog.
+            </p>
+          </noscript>
+        </div>
+      </section>
+
+      <!-- ============================ كيف تبدأ ============================ -->
+      <section class="section how-section" id="how" aria-labelledby="how-title">
+        <div class="container">
+          <header class="section-head section-head-center">
+            <div>
+              <p class="kicker">ثلاث خطوات</p>
+              <h2 id="how-title">من الرابط إلى التثبيت</h2>
+              <p class="section-lead">
+                لودا لا يخترق قيود iOS ولا يوفّر شهادات جاهزة؛ هو واجهة وكتالوج منظّم يساعدك على
+                الوصول إلى تطبيقاتك المصرّح بها وتثبيتها بالأداة التي تفضّلها.
+              </p>
+            </div>
+          </header>
+
+          <ol class="steps-grid">
+            <li class="step-card">
+              <span class="step-num" aria-hidden="true">01</span>
+              <span class="step-icon" aria-hidden="true">
+                <svg class="icon"><use href="#i-link"></use></svg>
+              </span>
+              <h3>انسخ رابط المغذيات</h3>
+              <p>
+                اختر الصيغة المناسبة من قسم المغذيات: AltStore/SideStore، أو Feather/ESign، أو
+                الكتالوج الرئيسي لأدواتك الخاصة. زر النسخ بنقرة واحدة، أو امسح رمز QR.
+              </p>
+              <a class="text-link" href="#feeds">
+                اذهب إلى المغذيات
+                <svg class="icon" aria-hidden="true"><use href="#i-arrow-left"></use></svg>
+              </a>
+            </li>
+            <li class="step-card">
+              <span class="step-num" aria-hidden="true">02</span>
+              <span class="step-icon step-icon-mint" aria-hidden="true">
+                <svg class="icon"><use href="#i-download"></use></svg>
+              </span>
+              <h3>أضف المصدر أو استورد الملف</h3>
+              <p>
+                في AltStore أو SideStore استخدم زر «إضافة مصدر» ثم الصق الرابط. في Feather أو
+                ESign استورد الملف أو الرابط حسب ما يدعمه إصدارك. راجع دليل التوقيع قبل البدء.
+              </p>
+              <a class="text-link" href="#signing">
+                راجع قائمة التوقيع
+                <svg class="icon" aria-hidden="true"><use href="#i-arrow-left"></use></svg>
+              </a>
+            </li>
+            <li class="step-card">
+              <span class="step-num" aria-hidden="true">03</span>
+              <span class="step-icon step-icon-violet" aria-hidden="true">
+                <svg class="icon"><use href="#i-shield"></use></svg>
+              </span>
+              <h3>وقّع وثبّت بمسؤولية</h3>
+              <p>
+                استخدم شهادتك الخاصة وملف التزويد المناسب، وتأكد من ترخيص التطبيق وتوافقه. تذكّر
+                أن نجاح التثبيت على iPhone 13 بنظام iOS 27.3.1 يعتمد على الشهادة والأداة والتطبيق.
+              </p>
+              <a class="text-link" href="#apps">
+                تصفّح التطبيقات
+                <svg class="icon" aria-hidden="true"><use href="#i-arrow-left"></use></svg>
+              </a>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- ============================ المغذيات ============================ -->
+      <section class="section feeds-section" id="feeds" aria-labelledby="feeds-title">
+        <div class="container">
+          <header class="section-head">
+            <div>
+              <p class="kicker">جاهزة للنسخ والاستيراد</p>
+              <h2 id="feeds-title">ثلاث صيغ، كتالوج واحد</h2>
+              <p class="section-lead">
+                كل الصيغ مولّدة من <code dir="ltr">catalog/loda-master.json</code> نفسه ومتحقَّق
+                منها آليًا. استخدم AltStore أو SideStore للاستيراد المباشر، أو Feather/ESign
+                للاستيراد اليدوي، أو الكتالوج الرئيسي لتُكمل بها أدواتك الخاصة.
+              </p>
+            </div>
+          </header>
+
+          <div class="local-warning" id="feeds-warning" role="status" hidden>
+            <span class="local-warning-icon" aria-hidden="true">
+              <svg class="icon"><use href="#i-info"></use></svg>
+            </span>
+            <p id="feeds-warning-text"></p>
+          </div>
+
+          <div class="feeds-grid" id="feeds-grid"></div>
+          <p class="feeds-status" id="feeds-status" role="status">جارٍ تحميل روابط المغذيات…</p>
+
+          <p class="feeds-foot">
+            <svg class="icon" aria-hidden="true"><use href="#i-shield"></use></svg>
+            <span>
+              روابط التطبيقات في المغذيات يجب أن تستخدم HTTPS، وبصمات SHA-256 اختيارية لكنها
+              موصى بها عند نشر ملفات IPA حقيقية. صيغة Feather/ESign هنا هي صيغة لودا المهيكلة
+              <code dir="ltr">loda-feather-esign</code> الموثّقة في README؛ راجعها قبل ربط أداتك.
+            </span>
+          </p>
+        </div>
+      </section>
+
+      <!-- ============================ التوقيع والشهادة ============================ -->
+      <section class="section signing-section" id="signing" aria-labelledby="signing-title">
+        <div class="container">
+          <header class="section-head">
+            <div>
+              <p class="kicker">قبل أن تثبّت</p>
+              <h2 id="signing-title">قائمة الشهادة والتوقيع</h2>
+              <p class="section-lead">
+                خطوات عملية تحفظها لنفسك. تُحفظ علامات الإنجاز في متصفحك فقط، ولا تُرسل إلى أي
+                خادم. لا تضع الشهادة أو ملف التزويد داخل المستودع أبدًا.
+              </p>
+            </div>
+          </header>
+
+          <div class="signing-layout">
+            <div class="checklist-card" id="checklist-root">
+              <div class="checklist-head">
+                <div>
+                  <h3>تقدّمك في التجهيز</h3>
+                  <p class="checklist-status" id="checklist-status" aria-live="polite">
+                    ابدأ من أول خطوة: الترخيص والمصدر.
+                  </p>
+                </div>
+                <div class="checklist-meter">
+                  <progress id="checklist-progress" max="6" value="0">0 من 6</progress>
+                  <span class="checklist-count" id="checklist-count">0 من 6</span>
+                </div>
+              </div>
+
+              <ul class="checklist-list">
+                <li>
+                  <label class="check-item">
+                    <input type="checkbox" name="signing-check" value="license" />
+                    <span class="check-mark" aria-hidden="true">
+                      <svg class="icon"><use href="#i-check"></use></svg>
+                    </span>
+                    <span class="check-copy">
+                      <strong>الترخيص والمصدر</strong>
+                      <span>
+                        تأكد أن التطبيق من مصدر تملك حق استخدامه أو إعادة توزيعه، وأن ترخيصه يسمح
+                        بذلك. لودا لا يستضيف نسخًا مقرصنة.
+                      </span>
+                    </span>
+                  </label>
+                </li>
+                <li>
+                  <label class="check-item">
+                    <input type="checkbox" name="signing-check" value="ipa" />
+                    <span class="check-mark" aria-hidden="true">
+                      <svg class="icon"><use href="#i-check"></use></svg>
+                    </span>
+                    <span class="check-copy">
+                      <strong>ملف IPA موثوق</strong>
+                      <span>
+                        احصل على الملف من المصدر الرسمي أو مستودعك الخاص، وتحقّق من بصمة
+                        SHA-256 إن نُشرت، ومن أن الرابط يستخدم HTTPS.
+                      </span>
+                    </span>
+                  </label>
+                </li>
+                <li>
+                  <label class="check-item">
+                    <input type="checkbox" name="signing-check" value="certificate" />
+                    <span class="check-mark" aria-hidden="true">
+                      <svg class="icon"><use href="#i-check"></use></svg>
+                    </span>
+                    <span class="check-copy">
+                      <strong>شهادة التوقيع (.p12) وكلمة مرورها</strong>
+                      <span>
+                        احتفظ بشهادتك وكلمة مرورها على جهازك خارج المستودع، ولا ترفعها إلى Git
+                        أو تشاركها مع أي شخص.
+                      </span>
+                    </span>
+                  </label>
+                </li>
+                <li>
+                  <label class="check-item">
+                    <input type="checkbox" name="signing-check" value="provisioning" />
+                    <span class="check-mark" aria-hidden="true">
+                      <svg class="icon"><use href="#i-check"></use></svg>
+                    </span>
+                    <span class="check-copy">
+                      <strong>ملف التزويد (.mobileprovision)</strong>
+                      <span>
+                        تأكد أن ملف التزويد صالح وغير منتهٍ، ويشمل معرّف الحزمة
+                        bundleIdentifier الصحيح، وأن جهازك مسجّل فيه إن كان الملف مقيّدًا.
+                      </span>
+                    </span>
+                  </label>
+                </li>
+                <li>
+                  <label class="check-item">
+                    <input type="checkbox" name="signing-check" value="compatibility" />
+                    <span class="check-mark" aria-hidden="true">
+                      <svg class="icon"><use href="#i-check"></use></svg>
+                    </span>
+                    <span class="check-copy">
+                      <strong>التوافق مع جهازك</strong>
+                      <span>
+                        راجع الحد الأدنى من iOS وملاحظات التطبيق. على iPhone 13 بنظام iOS 27.3.1
+                        يبقى التوافق رهن أداة التثبيت والشهادة والتطبيق نفسه، ولا يضمنه الكتالوج.
+                      </span>
+                    </span>
+                  </label>
+                </li>
+                <li>
+                  <label class="check-item">
+                    <input type="checkbox" name="signing-check" value="install" />
+                    <span class="check-mark" aria-hidden="true">
+                      <svg class="icon"><use href="#i-check"></use></svg>
+                    </span>
+                    <span class="check-copy">
+                      <strong>التثبيت والثقة والتحديث</strong>
+                      <span>
+                        ثبّت عبر أداتك المفضّلة، وفعّل الثقة اللازمة في الإعدادات إن طُلبت، ثم
+                        تحقق من فتح التطبيق. احتفظ بنسخة احتياطية من الشهادة وبياناتك، وحدّث
+                        المغذيات دوريًا.
+                      </span>
+                    </span>
+                  </label>
+                </li>
+              </ul>
+
+              <div class="checklist-foot">
+                <span class="local-badge">
+                  <svg class="icon" aria-hidden="true"><use href="#i-lock"></use></svg>
+                  محفوظ محليًا في متصفحك فقط
+                </span>
+                <button class="btn btn-ghost btn-sm" id="checklist-reset" type="button" disabled>
+                  <svg class="icon" aria-hidden="true"><use href="#i-refresh"></use></svg>
+                  إعادة ضبط القائمة
+                </button>
+              </div>
+            </div>
+
+            <aside class="signing-aside" aria-label="ملاحظات الشهادة والتوافق">
+              <div class="aside-card">
+                <span class="aside-icon" aria-hidden="true">
+                  <svg class="icon"><use href="#i-shield"></use></svg>
+                </span>
+                <h3>الشهادة تبقى على جهازك</h3>
+                <p>
+                  لا يحتوي هذا المستودع ولا واجهته أي شهادات أو مفاتيح خاصة أو ملفات تعريف
+                  تزويد. وعاء الإعداد في <code dir="ltr">.gitignore</code> يمنع رفع ملفات
+                  <code dir="ltr">.p12</code> و<code dir="ltr">.mobileprovision</code> و
+                  <code dir="ltr">.ipa</code> بالخطأ. إن أضفت شيئًا منها إلى المستودع فاحذفه
+                  وأبطله فورًا.
+                </p>
+              </div>
+              <div class="aside-card aside-card-warm">
+                <span class="aside-icon aside-icon-warm" aria-hidden="true">
+                  <svg class="icon"><use href="#i-info"></use></svg>
+                </span>
+                <h3>حدود التثبيت الجانبي</h3>
+                <p id="cert-notice">
+                  تبقى شهادة التوقيع وملف .mobileprovision على جهازك خارج المستودع. التوافق مع
+                  iOS 27.3.1 يعتمد على أداة التثبيت والشهادة والتطبيق نفسه، ولا يضمن الكتالوج
+                  نجاح التثبيت أو التشغيل.
+                </p>
+                <p class="aside-small">
+                  لا يوفّر لودا شهادات، ولا يتجاوز قيود iOS الأمنية أو التراخيص. استخدم فقط
+                  شهادات تملكها بشكل مشروع، واتباع إرشادات أداة التثبيت التي تختارها.
+                </p>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ============================ التذييل ============================ -->
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div class="footer-brand">
+          <a class="brand brand-footer" href="#top" aria-label="متجر لودا — العودة إلى الأعلى">
+            <img
+              class="brand-logo"
+              src="../catalog/assets/loda-icon.png"
+              width="44"
+              height="44"
+              alt=""
+            />
+            <span class="brand-text">
+              <span class="brand-name">لودا</span>
+              <span class="brand-latin">LODA</span>
+            </span>
+          </a>
+          <p>
+            كتالوج عربي أولًا لتطبيقات iOS المصرّح بها، ومغذيات JSON ثلاثية الصيغ قابلة للاستيراد
+            والتوسعة.
+          </p>
+          <span class="footer-badge">
+            <svg class="icon" aria-hidden="true"><use href="#i-code"></use></svg>
+            مفتوح المصدر · ترخيص MIT
+          </span>
+        </div>
+
+        <nav class="footer-col" aria-label="روابط سريعة في الموقع">
+          <h4>استكشف</h4>
+          <a href="#apps">التطبيقات</a>
+          <a href="#how">كيف تبدأ؟</a>
+          <a href="#feeds">المغذيات</a>
+          <a href="#signing">دليل التوقيع</a>
+        </nav>
+
+        <div class="footer-col">
+          <h4>صيغ المغذيات</h4>
+          <a href="#feeds" dir="ltr" class="latin-link">AltStore / SideStore</a>
+          <a href="#feeds" dir="ltr" class="latin-link">Feather / ESign</a>
+          <a href="#feeds" dir="ltr" class="latin-link">Loda Master JSON</a>
+          <a href="../catalog/schema.zod.json" target="_blank" rel="noopener" dir="ltr" class="latin-link">schema.zod.json</a>
+        </div>
+
+        <div class="footer-col footer-policy">
+          <h4>سياسة المصادر</h4>
+          <p id="footer-source-policy">
+            لا يستضيف المشروع ولا يبني روابط لنسخ مقرصنة. أضف فقط تطبيقاتك أو تطبيقات مفتوحة
+            المصدر ومسموح بإعادة توزيعها، وتأكد من ترخيص كل ملف IPA قبل نشره.
+          </p>
+        </div>
+      </div>
+
+      <div class="container footer-bottom">
+        <p>
+          © <span id="footer-year">2026</span> متجر لودا · الكود تحت ترخيص MIT، والخطوط Cairo و
+          IBM Plex Sans Arabic تحت ترخيص SIL OFL 1.1.
+        </p>
+        <a class="to-top" href="#top">
+          العودة إلى الأعلى
+          <svg class="icon" aria-hidden="true"><use href="#i-arrow-up"></use></svg>
+        </a>
+      </div>
+    </footer>
+
+    <!-- ============================ نافذة التفاصيل ============================ -->
+    <dialog class="app-dialog" id="app-dialog" aria-labelledby="dialog-title">
+      <div class="dialog-shell">
+        <button class="icon-btn dialog-close" id="dialog-close" type="button" aria-label="إغلاق التفاصيل">
+          <svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg>
+        </button>
+        <div class="dialog-body" id="dialog-body"></div>
+      </div>
+    </dialog>
+
+    <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+  </body>
+</html>

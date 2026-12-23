@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#052A20"/><stop offset="0.55" stop-color="#0D503C"/><stop offset="1" stop-color="#1A7B5B"/></linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.16" r="0.65"><stop offset="0" stop-color="#F7D27A" stop-opacity="0.32"/><stop offset="1" stop-color="#F7D27A" stop-opacity="0"/></radialGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE7A0"/><stop offset="1" stop-color="#EAB24A"/></linearGradient>
+    <linearGradient id="page" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF9EA"/><stop offset="1" stop-color="#F2E6C9"/></linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="16" stdDeviation="14" flood-color="#00120C" flood-opacity="0.45"/></filter>
+    
+  <pattern id="stars" width="86" height="86" patternUnits="userSpaceOnUse">
+    <polygon points="43.00,18.92 46.62,34.26 60.03,25.97 51.74,39.38 67.08,43.00 51.74,46.62 60.03,60.03 46.62,51.74 43.00,67.08 39.38,51.74 25.97,60.03 34.26,46.62 18.92,43.00 34.26,39.38 25.97,25.97 39.38,34.26" fill="#FFFFFF" fill-opacity="0.045"/>
+  </pattern>
+  </defs>
+  <rect width="512" height="512" fill="url(#bg)"/>
+  <rect width="512" height="512" fill="url(#glow)"/>
+  <rect width="512" height="512" fill="url(#stars)"/>
+  <!-- geometric khayamiya star -->
+  <g transform="rotate(45 256 190)" filter="url(#shadow)">
+    <rect x="158" y="92" width="196" height="196" rx="26" fill="#F5C65F" fill-opacity="0.08" stroke="url(#gold)" stroke-width="14"/>
+  </g>
+  <rect x="158" y="92" width="196" height="196" rx="26" fill="none" stroke="url(#gold)" stroke-width="14" filter="url(#shadow)"/>
+  <circle cx="256" cy="190" r="31" fill="url(#gold)"/>
+  <circle cx="256" cy="190" r="13" fill="#0B4735"/>
+  <!-- open book -->
+  <g filter="url(#shadow)">
+    <path d="M104 340c58-30 110-22 152 12 42-34 94-42 152-12v78c-58-26-110-22-152 10-42-32-94-36-152-10z" fill="url(#page)"/>
+    <path d="M256 352v76" stroke="#0A3F30" stroke-width="9" stroke-linecap="round"/>
+    <g fill="#0D503C" fill-opacity="0.28">
+      <path d="M136 364c34-10 68-6 96 11v9c-30-14-62-18-96-9z"/>
+      <path d="M136 388c34-10 68-6 96 11v9c-30-14-62-18-96-9z"/>
+      <path d="M280 375c28-17 62-21 96-11v11c-34-9-66-5-96 9z"/>
+      <path d="M280 399c28-17 62-21 96-11v11c-34-9-66-5-96 9z"/>
+    </g>
+  </g>
+  <polygon points="402.00,90.00 405.06,104.61 417.56,96.44 409.39,108.94 424.00,112.00 409.39,115.06 417.56,127.56 405.06,119.39 402.00,134.00 398.94,119.39 386.44,127.56 394.61,115.06 380.00,112.00 394.61,108.94 386.44,96.44 398.94,104.61" fill="#F5C65F"/>
+  <polygon points="104.00,117.00 106.10,126.92 114.61,121.39 109.08,129.90 119.00,132.00 109.08,134.10 114.61,142.61 106.10,137.08 104.00,147.00 101.90,137.08 93.39,142.61 98.92,134.10 89.00,132.00 98.92,129.90 93.39,121.39 101.90,126.92" fill="#8FF5E3"/>
+</svg>

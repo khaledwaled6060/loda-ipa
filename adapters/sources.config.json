@@ -1,0 +1,59 @@
+{
+  "catalogMetaFallback": "adapters/fixtures/sample-catalog.json",
+  "sources": [
+    {
+      "id": "loda-samples",
+      "type": "local-manifest",
+      "enabled": true,
+      "name": "الكتالوج التجريبي لودا",
+      "path": "adapters/fixtures/sample-catalog.json",
+      "url": "adapters/fixtures/sample-catalog.json",
+      "format": "master"
+    },
+    {
+      "id": "example-github",
+      "type": "github-releases",
+      "enabled": false,
+      "name": "مثال: إصدارات GitHub",
+      "repo": "OWNER/REPOSITORY",
+      "bundleIdentifier": "com.example.app",
+      "nameAr": "تطبيق مفتوح المصدر",
+      "nameEn": "Open Source App",
+      "developerNameAr": "فريق التطوير",
+      "subtitleAr": "نسخ رسمية من مستودع GitHub.",
+      "descriptionAr": "مثال توضيحي فقط: استبدل القيم بمستودع حقيقي وترخيصه يسمح بإعادة التوزيع، ثم فعّل المصدر.",
+      "category": "utilities",
+      "tags": ["مفتوح المصدر"],
+      "tintColor": "#2BB6A3",
+      "assetPattern": "\\.ipa$",
+      "releases": 5,
+      "includePrereleases": false,
+      "tokenEnv": "GITHUB_TOKEN",
+      "changelogArTemplate": "إصدار {version} من {name} منشور عبر GitHub Releases. راجع الترخيص وملاحظات الإصدار الأصلية قبل التثبيت."
+    },
+    {
+      "id": "example-json-feed",
+      "type": "json-feed",
+      "enabled": false,
+      "name": "مثال: مغذّى JSON مصرّح به",
+      "url": "https://example.com/source.json",
+      "format": "auto",
+      "timeoutMs": 20000,
+      "defaults": {
+        "developerNameAr": "مطوّرون مستقلون",
+        "category": "utilities",
+        "signingNotesAr": "راجع ترخيص التطبيق ومصدره قبل التوقيع."
+      },
+      "overrides": {
+        "com.example.app": {
+          "name": "اسم عربي مختار",
+          "subtitle": "وصف قصير بالعربية.",
+          "localizedDescription": "وصف عربي كامل يظهر في صفحة التطبيق.",
+          "category": "utilities",
+          "tags": ["وسم"],
+          "signingNotesAr": "ملاحظة توقيع خاصة بهذا التطبيق."
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  NODE_VERSION: '24'
+  LODA_BASE_URL: https://khaledwaled6060.github.io/loda-ipa
+
+jobs:
+  verify:
+    name: اختبار المغذيات والتحقق منها
+    runs-on: ubuntu-latest
+    steps:
+      - name: استنساخ المستودع
+        uses: actions/checkout@v4
+
+      - name: تجهيز Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+
+      - name: تثبيت الاعتماديات
+        run: npm ci
+
+      - name: تشغيل الاختبارات والتحقق من المغذيات
+        run: npm run check
+
+      - name: إعادة توليد المغذيات من الكتالوج الرئيسي
+        run: npm run build
+
+      - name: التأكد من أن المغذيات الملتزمة محدّثة
+        run: |
+          if ! git diff --quiet -- catalog/loda-altstore.json catalog/loda-feather-esign.json; then
+            echo "::error title=المغذيات غير محدّثة::شغّل npm run build ثم التزم بالملفات الناتجة."
+            git --no-pager diff --stat -- catalog/
+            exit 1
+          fi
+          echo "✓ المغذيات الملتزمة مطابقة لمخرجات البناء."

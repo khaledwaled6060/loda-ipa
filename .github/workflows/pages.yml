@@ -1,0 +1,84 @@
+name: Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+env:
+  NODE_VERSION: '24'
+  LODA_BASE_URL: https://khaledwaled6060.github.io/loda-ipa
+
+jobs:
+  build:
+    name: بناء الموقع
+    runs-on: ubuntu-latest
+    steps:
+      - name: استنساخ المستودع
+        uses: actions/checkout@v4
+
+      - name: تجهيز Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+
+      - name: تثبيت الاعتماديات
+        run: npm ci
+
+      - name: الاختبارات والتحقق قبل النشر
+        run: npm run check
+
+      - name: تجهيز ملفات النشر الثابتة
+        run: |
+          rm -rf dist
+          mkdir -p dist
+          cp -R web dist/web
+          cp -R catalog dist/catalog
+          cat > dist/index.html <<'HTML'
+          <!doctype html>
+          <html lang="ar" dir="rtl">
+            <head>
+              <meta charset="utf-8" />
+              <meta name="viewport" content="width=device-width, initial-scale=1" />
+              <meta http-equiv="refresh" content="0; url=./web/" />
+              <title>Loda | متجر لودا</title>
+              <link rel="canonical" href="./web/" />
+            </head>
+            <body>
+              <p><a href="./web/">انتقل إلى متجر لودا</a></p>
+            </body>
+          </html>
+          HTML
+          touch dist/.nojekyll
+
+      - name: إعداد GitHub Pages
+        uses: actions/configure-pages@v5
+        with:
+          enablement: true
+
+      - name: رفع ملفات الموقع
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    name: النشر على GitHub Pages
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}web/
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: النشر
+        id: deployment
+        uses: actions/deploy-pages@v4

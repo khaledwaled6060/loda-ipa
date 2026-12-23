@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#21104F"/><stop offset="0.52" stop-color="#5A2DD6"/><stop offset="1" stop-color="#9B69FF"/></linearGradient>
+    <radialGradient id="glow" cx="0.18" cy="0.12" r="0.75"><stop offset="0" stop-color="#E0C8FF" stop-opacity="0.55"/><stop offset="1" stop-color="#E0C8FF" stop-opacity="0"/></radialGradient>
+    <linearGradient id="bubble" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF9EB"/><stop offset="1" stop-color="#F4E7CE"/></linearGradient>
+    <linearGradient id="mint" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8FF5E3"/><stop offset="1" stop-color="#2BB6A3"/></linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="18" stdDeviation="16" flood-color="#160736" flood-opacity="0.45"/></filter>
+    
+  <pattern id="stars" width="84" height="84" patternUnits="userSpaceOnUse">
+    <polygon points="42.00,18.48 45.54,33.46 58.63,25.37 50.54,38.46 65.52,42.00 50.54,45.54 58.63,58.63 45.54,50.54 42.00,65.52 38.46,50.54 25.37,58.63 33.46,45.54 18.48,42.00 33.46,38.46 25.37,25.37 38.46,33.46" fill="#FFFFFF" fill-opacity="0.05"/>
+  </pattern>
+  </defs>
+  <rect width="512" height="512" fill="url(#bg)"/>
+  <rect width="512" height="512" fill="url(#glow)"/>
+  <rect width="512" height="512" fill="url(#stars)"/>
+  <g fill="none" stroke="#FFFFFF" stroke-opacity="0.1" stroke-width="5">
+    <circle cx="256" cy="256" r="202"/><ellipse cx="256" cy="256" rx="202" ry="102" transform="rotate(-28 256 256)" stroke-opacity="0.08"/>
+  </g>
+  <!-- back bubbles -->
+  <g filter="url(#shadow)">
+    <rect x="108" y="142" width="112" height="82" rx="38" fill="url(#mint)"/>
+    <path d="M150 214l-20 30 44-22z" fill="url(#mint)"/>
+    <circle cx="146" cy="183" r="8" fill="#073D38"/><circle cx="168" cy="183" r="8" fill="#073D38"/><circle cx="190" cy="183" r="8" fill="#073D38"/>
+    <rect x="294" y="116" width="112" height="82" rx="38" fill="#FFC857"/>
+    <path d="M366 188l26 30-10-40z" fill="#FFC857"/>
+    <path d="M350 158c-22-20-54-12-62 10 22 10 46 6 62-10z" fill="#E45336"/>
+    <path d="M350 158c8-19 28-27 48-22-4 22-24 34-48 22z" fill="#FFF6E3"/>
+    <!-- main bubble -->
+    <rect x="122" y="230" width="268" height="166" rx="68" fill="url(#bubble)"/>
+    <path d="M170 380l-18 50 66-38z" fill="#F4E7CE"/>
+    <circle cx="204" cy="313" r="19" fill="#5A2DD6"/><circle cx="256" cy="313" r="19" fill="#5A2DD6"/><circle cx="308" cy="313" r="19" fill="#5A2DD6"/>
+  </g>
+  <polygon points="404.00,372.00 407.64,389.22 422.38,379.62 412.78,394.36 430.00,398.00 412.78,401.64 422.38,416.38 407.64,406.78 404.00,424.00 400.36,406.78 385.62,416.38 395.22,401.64 378.00,398.00 395.22,394.36 385.62,379.62 400.36,389.22" fill="#FFC857"/>
+  <polygon points="90.00,397.00 92.49,407.99 102.02,401.98 96.01,411.51 107.00,414.00 96.01,416.49 102.02,426.02 92.49,420.01 90.00,431.00 87.51,420.01 77.98,426.02 83.99,416.49 73.00,414.00 83.99,411.51 77.98,401.98 87.51,407.99" fill="#8FF5E3"/>
+</svg>

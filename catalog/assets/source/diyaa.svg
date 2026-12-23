@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7B1E62"/><stop offset="0.5" stop-color="#D93B6C"/><stop offset="1" stop-color="#FF9D5C"/></linearGradient>
+    <radialGradient id="glow" cx="0.15" cy="0.1" r="0.78"><stop offset="0" stop-color="#FFD4B8" stop-opacity="0.6"/><stop offset="1" stop-color="#FFD4B8" stop-opacity="0"/></radialGradient>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3B256E"/><stop offset="0.62" stop-color="#C63A76"/><stop offset="1" stop-color="#FFB25C"/></linearGradient>
+    <linearGradient id="sun" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF6D8"/><stop offset="1" stop-color="#FFD166"/></linearGradient>
+    <clipPath id="frameClip"><rect x="110" y="118" width="292" height="272" rx="38" transform="rotate(-5 256 254)"/></clipPath>
+    <filter id="shadow" x="-30%" y="-30%" width="170%" height="170%"><feDropShadow dx="6" dy="20" stdDeviation="18" flood-color="#4A0D33" flood-opacity="0.45"/></filter>
+    
+  <pattern id="stars" width="82" height="82" patternUnits="userSpaceOnUse">
+    <polygon points="41.00,18.04 44.45,32.67 57.24,24.76 49.33,37.55 63.96,41.00 49.33,44.45 57.24,57.24 44.45,49.33 41.00,63.96 37.55,49.33 24.76,57.24 32.67,44.45 18.04,41.00 32.67,37.55 24.76,24.76 37.55,32.67" fill="#FFFFFF" fill-opacity="0.055"/>
+  </pattern>
+  </defs>
+  <rect width="512" height="512" fill="url(#bg)"/>
+  <rect width="512" height="512" fill="url(#glow)"/>
+  <rect width="512" height="512" fill="url(#stars)"/>
+  <circle cx="428" cy="424" r="130" fill="#3A0F44" fill-opacity="0.15"/>
+  <g filter="url(#shadow)">
+    <rect x="94" y="102" width="324" height="304" rx="46" fill="#181633" transform="rotate(-5 256 254)"/>
+    <g clip-path="url(#frameClip)">
+      <rect x="90" y="98" width="332" height="312" fill="url(#sky)"/>
+      <circle cx="336" cy="206" r="50" fill="url(#sun)"/>
+      <circle cx="336" cy="206" r="66" fill="none" stroke="#FFF1C2" stroke-opacity="0.28" stroke-width="10"/>
+      <path d="M70 388l96-120c10-13 28-13 38 0l58 72 38-44c10-12 27-12 37 0l104 126v40H70z" fill="#281A55"/>
+      <path d="M70 388l96-120c10-13 28-13 38 0l34 42-48 82z" fill="#4B2B7D" fill-opacity="0.9"/>
+      <path d="M240 388l60-66c10-11 26-11 36 0l74 80-54 44z" fill="#FF8D6B" fill-opacity="0.8"/>
+      <path d="M70 394c74-26 146-22 216 8s148 24 212-8v68H70z" fill="#15203F" fill-opacity="0.72"/>
+      <path d="M168 312l20-25 20 25" fill="none" stroke="#FFF6E3" stroke-opacity="0.7" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <!-- frame highlights -->
+    <rect x="110" y="118" width="292" height="272" rx="38" fill="none" stroke="#FFF4D6" stroke-width="12" transform="rotate(-5 256 254)"/>
+    <circle cx="154" cy="158" r="11" fill="#FFF4D6" transform="rotate(-5 256 254)"/>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="308" y="356" width="118" height="74" rx="26" fill="#FFF6E3" transform="rotate(8 367 393)"/>
+    <circle cx="346" cy="392" r="15" fill="#D93B6C"/>
+    <rect x="372" y="384" width="34" height="10" rx="5" fill="#2A1B4A" fill-opacity="0.55"/>
+    <rect x="372" y="402" width="22" height="10" rx="5" fill="#2A1B4A" fill-opacity="0.32"/>
+  </g>
+  <polygon points="104.00,95.00 107.83,112.76 123.09,102.91 113.24,118.17 131.00,122.00 113.24,125.83 123.09,141.09 107.83,131.24 104.00,149.00 100.17,131.24 84.91,141.09 94.76,125.83 77.00,122.00 94.76,118.17 84.91,102.91 100.17,112.76" fill="#FFF6E3"/>
+  <polygon points="414.00,91.00 416.49,101.99 426.02,95.98 420.01,105.51 431.00,108.00 420.01,110.49 426.02,120.02 416.49,114.01 414.00,125.00 411.51,114.01 401.98,120.02 407.99,110.49 397.00,108.00 407.99,105.51 401.98,95.98 411.51,101.99" fill="#FFE08A"/>
+</svg>

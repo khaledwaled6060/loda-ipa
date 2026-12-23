@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FAD06B"/><stop offset="0.52" stop-color="#F5AD3E"/><stop offset="1" stop-color="#E7672B"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.22" cy="0.08" r="0.85">
+      <stop offset="0" stop-color="#FFF1C4" stop-opacity="0.8"/><stop offset="1" stop-color="#FFF1C4" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ink" x1="0" y1="0" x2="0.25" y2="1">
+      <stop offset="0" stop-color="#1B2B31"/><stop offset="1" stop-color="#0A1013"/>
+    </linearGradient>
+    <radialGradient id="inkGlow" cx="0.3" cy="0.15" r="0.9">
+      <stop offset="0" stop-color="#3C5E57" stop-opacity="0.75"/><stop offset="1" stop-color="#0A1013" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="mint" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#8FF5E3"/><stop offset="1" stop-color="#2BB6A3"/>
+    </linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="20" stdDeviation="20" flood-color="#5A2208" flood-opacity="0.38"/>
+    </filter>
+    
+  <pattern id="stars" width="80" height="80" patternUnits="userSpaceOnUse">
+    <polygon points="40.00,17.60 43.37,31.87 55.84,24.16 48.13,36.63 62.40,40.00 48.13,43.37 55.84,55.84 43.37,48.13 40.00,62.40 36.63,48.13 24.16,55.84 31.87,43.37 17.60,40.00 31.87,36.63 24.16,24.16 36.63,31.87" fill="#FFFFFF" fill-opacity="0.05"/>
+  </pattern>
+  </defs>
+  <rect width="512" height="512" fill="url(#bg)"/>
+  <rect width="512" height="512" fill="url(#glow)"/>
+  <rect width="512" height="512" fill="url(#stars)"/>
+  <circle cx="444" cy="70" r="150" fill="none" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="3"/>
+  <circle cx="444" cy="70" r="102" fill="none" stroke="#FFFFFF" stroke-opacity="0.1" stroke-width="2"/>
+  <circle cx="62" cy="456" r="88" fill="#0A1013" fill-opacity="0.08"/>
+  <g filter="url(#shadow)">
+    <circle cx="256" cy="260" r="152" fill="url(#ink)"/>
+    <circle cx="256" cy="260" r="152" fill="url(#inkGlow)"/>
+    <circle cx="256" cy="260" r="138" fill="none" stroke="#FFF6E3" stroke-opacity="0.22" stroke-width="3" stroke-dasharray="4 14" stroke-linecap="round"/>
+  </g>
+  
+  <g transform="translate(256 256) scale(0.78) translate(-256 -256)">
+    <path d="M168 326v18c0 33 26 50 58 50h60c32 0 58-17 58-50v-18" fill="none" stroke="#FFF6E3" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M256 160v158" fill="none" stroke="#FFF6E3" stroke-width="28" stroke-linecap="round"/>
+    <path d="M204 266l52 52 52-52" fill="none" stroke="#FFF6E3" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <polygon points="366.00,110.00 370.59,130.91 388.63,119.37 377.09,137.41 398.00,142.00 377.09,146.59 388.63,164.63 370.59,153.09 366.00,174.00 361.41,153.09 343.37,164.63 354.91,146.59 334.00,142.00 354.91,137.41 343.37,119.37 361.41,130.91" fill="url(#mint)"/>
+  <polygon points="146.00,383.00 148.49,393.99 158.02,387.98 152.01,397.51 163.00,400.00 152.01,402.49 158.02,412.02 148.49,406.01 146.00,417.00 143.51,406.01 133.98,412.02 139.99,402.49 129.00,400.00 139.99,397.51 133.98,387.98 143.51,393.99" fill="#FFF6E3" fill-opacity="0.9"/>
+  <circle cx="152" cy="128" r="8" fill="#FFF6E3" fill-opacity="0.8"/>
+</svg>

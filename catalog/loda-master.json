@@ -1,0 +1,577 @@
+{
+  "schemaVersion": "1.0.0",
+  "meta": {
+    "name": "متجر لودا",
+    "nameEn": "Loda",
+    "identifier": "app.loda.catalog",
+    "subtitle": "تطبيقات مختارة بعناية، ومغذيات جاهزة لكل تطبيق تثبيت.",
+    "description": "متجر لودا واجهة عربية أولا لاستعراض تطبيقات iOS المصرّح بها وتنظيمها، مع ثلاث صيغ JSON قابلة للاستيراد في أدوات التثبيت الجانبي. الكتالوج الحالي تجريبي بالكامل وقابل للاستبدال بمصادرك.",
+    "baseUrl": "https://khaledwaled6060.github.io/loda-ipa",
+    "websitePath": "web/",
+    "iconPath": "catalog/assets/loda-icon.png",
+    "headerPath": "catalog/assets/loda-header.png",
+    "tintColor": "#F5B942",
+    "locale": "ar",
+    "dir": "rtl",
+    "nsfw": false,
+    "updatedAt": "2026-12-23T12:00:00.000Z",
+    "targetDevice": {
+      "model": "iPhone 13",
+      "ios": "27.3.1"
+    },
+    "featuredBundleIDs": [
+      "com.loda.sample.miraqab",
+      "com.loda.sample.daftar",
+      "com.loda.sample.rattil",
+      "com.loda.sample.diyaa"
+    ],
+    "certificateNoticeAr": "تبقى شهادة التوقيع وملف .mobileprovision على جهازك خارج المستودع. التوافق مع iOS 27.3.1 يعتمد على أداة التثبيت والشهادة والتطبيق نفسه، ولا يضمن الكتالوج نجاح التثبيت أو التشغيل.",
+    "disclaimerAr": "هذه النسخة كتالوج تجريبي: جميع التطبيقات والأسماء والمطورين وهمية لأغراض العرض، وروابط التنزيل تشير إلى نطاق محجوز (example.invalid) ولا تحتوي ملفات IPA. استبدلها بمصادر مصرّح بها فقط.",
+    "sourcePolicyAr": "لا يستضيف المشروع ولا يبني روابط لنسخ مقرصنة. أضف فقط تطبيقاتك أو تطبيقات مفتوحة المصدر ومسموح بإعادة توزيعها، وتأكد من ترخيص كل ملف IPA قبل نشره."
+  },
+  "apps": [
+    {
+      "slug": "miraqab",
+      "name": "مِرقاب",
+      "nameEn": "Miraqab",
+      "bundleIdentifier": "com.loda.sample.miraqab",
+      "developerName": "استوديو مِرقال",
+      "subtitle": "رفيق هادئ للصلاة والأذكار اليومية.",
+      "localizedDescription": "مِرقاب تطبيق عربي يجمع مواقيت الصلاة التقريبية، وتذكيرًا هادئًا قبل الأذان، وعدّادًا للأذكار اليومية بواجهة داكنة مريحة للعين. صُمّم ليعمل دون اتصال بعد ضبط الموقع، مع إمكانية تصدير وردك اليومي كملف نصي ومشاركته مع من تحب.",
+      "iconPath": "catalog/assets/icons/miraqab.png",
+      "tintColor": "#2BB6A3",
+      "category": "lifestyle",
+      "tags": [
+        "صلاة",
+        "أذكار",
+        "تذكير",
+        "أوفلاين"
+      ],
+      "size": 18874368,
+      "version": "2.4.0",
+      "buildVersion": "240",
+      "versionDate": "2026-12-10",
+      "downloadURL": "https://example.invalid/loda/miraqab-2.4.0.ipa",
+      "sha256": null,
+      "changelogAr": "إضافة ورد المساء، وتحسين دقة العدّاد عند إغلاق التطبيق، وإصلاح أربع ملاحظات وردت من المستخدمين.",
+      "signingNotesAr": "يُوقَّع محليًا بشهادتك من دون اختصارات خاصة. راجع إذن الموقع إن فعّلت التذكيرات، ولا تشارك ملف التوقيع مع أي طرف.",
+      "minOSVersion": "16.0",
+      "maxOSVersion": null,
+      "versions": [
+        {
+          "version": "2.4.0",
+          "buildVersion": "240",
+          "date": "2026-12-10",
+          "size": 18874368,
+          "downloadURL": "https://example.invalid/loda/miraqab-2.4.0.ipa",
+          "sha256": null,
+          "changelogAr": "إضافة ورد المساء، وتحسين دقة العدّاد عند إغلاق التطبيق، وإصلاح أربع ملاحظات وردت من المستخدمين.",
+          "minOSVersion": "16.0",
+          "maxOSVersion": null
+        },
+        {
+          "version": "2.3.1",
+          "buildVersion": "231",
+          "date": "2026-10-28",
+          "size": 18350080,
+          "downloadURL": "https://example.invalid/loda/miraqab-2.3.1.ipa",
+          "sha256": null,
+          "changelogAr": "تحسين استجابة الواجهة في الوضع الداكن وإصلاح خلل في حفظ الإعدادات.",
+          "minOSVersion": "16.0",
+          "maxOSVersion": null
+        },
+        {
+          "version": "2.2.0",
+          "buildVersion": "220",
+          "date": "2026-09-12",
+          "size": 17825792,
+          "downloadURL": "https://example.invalid/loda/miraqab-2.2.0.ipa",
+          "sha256": null,
+          "changelogAr": "إضافة تصدير الورد اليومي وتحسين ترتيب البطاقات على الشاشات الصغيرة.",
+          "minOSVersion": "16.0",
+          "maxOSVersion": null
+        }
+      ],
+      "isSample": true,
+      "featured": true,
+      "source": {
+        "id": "loda-samples",
+        "type": "local-manifest",
+        "name": "الكتالوج التجريبي لودا",
+        "url": "adapters/fixtures/sample-catalog.json"
+      }
+    },
+    {
+      "slug": "daftar",
+      "name": "دَفتَر",
+      "nameEn": "Daftar",
+      "bundleIdentifier": "com.loda.sample.daftar",
+      "developerName": "استوديو سطر",
+      "subtitle": "ملاحظاتك مرتّبة، وبحثك أسرع.",
+      "localizedDescription": "دَفتَر تطبيق ملاحظات عربي خفيف يرتّب أفكارك في دفاتر ووسوم، ويدعم البحث الفوري داخل النص العربي مع وضع ليلي مخصص للكتابة الطويلة. في هذه النسخة التجريبية تُحفظ الملاحظات محليًا على الجهاز فقط، ويمكن تصدير أي دفتر كملف نصي.",
+      "iconPath": "catalog/assets/icons/daftar.png",
+      "tintColor": "#F3A43B",
+      "category": "utilities",
+      "tags": [
+        "ملاحظات",
+        "بحث",
+        "إنتاجية",
+        "أوفلاين"
+      ],
+      "size": 12451840,
+      "version": "3.1.0",
+      "buildVersion": "310",
+      "versionDate": "2026-12-18",
+      "downloadURL": "https://example.invalid/loda/daftar-3.1.0.ipa",
+      "sha256": null,
+      "changelogAr": "إعادة تصميم شاشة الدفتر، وبحث فوري في العناوين والمحتوى، ودعم كامل لاتجاه RTL في القوائم.",
+      "signingNotesAr": "تطبيق محلي بالكامل ولا يستخدم الشبكة في هذه النسخة. راجع أذونات الملفات إذا أضفت مزامنة خارجية لاحقًا.",
+      "minOSVersion": "16.0",
+      "maxOSVersion": null,
+      "versions": [
+        {
+          "version": "3.1.0",
+          "buildVersion": "310",
+          "date": "2026-12-18",
+          "size": 12451840,
+          "downloadURL": "https://example.invalid/loda/daftar-3.1.0.ipa",
+          "sha256": null,
+          "changelogAr": "إعادة تصميم شاشة الدفتر، وبحث فوري في العناوين والمحتوى، ودعم كامل لاتجاه RTL في القوائم.",
+          "minOSVersion": "16.0",
+          "maxOSVersion": null
+        },
+        {
+          "version": "3.0.2",
+          "buildVersion": "302",
+          "date": "2026-11-05",
+          "size": 12189696,
+          "downloadURL": "https://example.invalid/loda/daftar-3.0.2.ipa",
+          "sha256": null,
+          "changelogAr": "إصلاح ترتيب الوسوم العربية وتحسين سرعة فتح الدفاتر الكبيرة.",
+          "minOSVersion": "16.0",
+          "maxOSVersion": null
+        },
+        {
+          "version": "3.0.0",
+          "buildVersion": "300",
+          "date": "2026-10-01",
+          "size": 11927552,
+          "downloadURL": "https://example.invalid/loda/daftar-3.0.0.ipa",
+          "sha256": null,
+          "changelogAr": "إطلاق الدفاتر المتعددة والوضع الليلي الجديد.",
+          "minOSVersion": "16.0",
+          "maxOSVersion": null
+        }
+      ],
+      "isSample": true,
+      "featured": true,
+      "source": {
+        "id": "loda-samples",
+        "type": "local-manifest",
+        "name": "الكتالوج التجريبي لودا",
+        "url": "adapters/fixtures/sample-catalog.json"
+      }
+    },
+    {
+      "slug": "nuqla",
+      "name": "نُقلة",
+      "nameEn": "Nuqla",
+      "bundleIdentifier": "com.loda.sample.nuqla",
+      "developerName": "استوديو جسر",
+      "subtitle": "تحويل ملفات سريع عبر الشبكة المحلية.",
+      "localizedDescription": "نُقلة أداة عملية لتبادل الملفات بين جهاز iOS وحاسوبك على الشبكة المنزلية نفسها، عبر صفحة ويب محلية بسيطة. تدعم استقبال عدة ملفات، وإظهار رمز تحقق قبل القبول، وتوقف النقل تلقائيًا عند انقطاع الاتصال.",
+      "iconPath": "catalog/assets/icons/nuqla.png",
+      "tintColor": "#4A86FF",
+      "category": "utilities",
+      "tags": [
+        "ملفات",
+        "شبكة محلية",
+        "نقل"
+      ],
+      "size": 9437184,
+      "version": "1.8.0",
+      "buildVersion": "180",
+      "versionDate": "2026-12-02",
+      "downloadURL": "https://example.invalid/loda/nuqla-1.8.0.ipa",
+      "sha256": null,
+      "changelogAr": "إضافة رمز تحقق من ست خانات، ودعم استقبال عدة ملفات في آن واحد.",
+      "signingNotesAr": "يتطلب إذن الشبكة المحلية في iOS. ارفض الطلب إن كنت لا تنوي استخدام النقل، وتأكد من وجود رمز التحقق قبل قبول أي ملف.",
+      "minOSVersion": "16.0",
+      "maxOSVersion": null,
+      "versions": [
+        {
+          "version": "1.8.0",
+          "buildVersion": "180",
+          "date": "2026-12-02",
+          "size": 9437184,
+          "downloadURL": "https://example.invalid/loda/nuqla-1.8.0.ipa",
+          "sha256": null,
+          "changelogAr": "إضافة رمز تحقق من ست خانات، ودعم استقبال عدة ملفات في آن واحد.",
+          "minOSVersion": "16.0",
+          "maxOSVersion": null
+        },
+        {
+          "version": "1.7.3",
+          "buildVersion": "173",
+          "date": "2026-10-19",
+          "size": 9175040,
+          "downloadURL": "https://example.invalid/loda/nuqla-1.7.3.ipa",
+          "sha256": null,
+          "changelogAr": "إصلاح توقف النقل عند تغيير الشبكة وتحسين رسائل الخطأ العربية.",
+          "minOSVersion": "16.0",
+          "maxOSVersion": null
+        },
+        {
+          "version": "1.7.0",
+          "buildVersion": "170",
+          "date": "2026-09-25",
+          "size": 8912896,
+          "downloadURL": "https://example.invalid/loda/nuqla-1.7.0.ipa",
+          "sha256": null,
+          "changelogAr": "واجهة جديدة لسجل النقل وإمكانية إعادة المحاولة.",
+          "minOSVersion": "16.0",
+          "maxOSVersion": null
+        }
+      ],
+      "isSample": true,
+      "featured": false,
+      "source": {
+        "id": "loda-samples",
+        "type": "local-manifest",
+        "name": "الكتالوج التجريبي لودا",
+        "url": "adapters/fixtures/sample-catalog.json"
+      }
+    },
+    {
+      "slug": "rattil",
+      "name": "رَتِّل",
+      "nameEn": "Rattil",
+      "bundleIdentifier": "com.loda.sample.rattil",
+      "developerName": "مؤسسة نور",
+      "subtitle": "وردك اليومي من القرآن في تجربة مصحف هادئة.",
+      "localizedDescription": "رَتِّل رفيق قراءة يومي يعرض صفحة المصحف بوضوح ويحفظ آخر موضع قراءة، مع خطة ورد مرنة ووضع ليلي دافئ. لا يحتوي التطبيق على إعلانات، ويمكن استيراد ملف الخط المفضل لديك من ملفات الجهاز.",
+      "iconPath": "catalog/assets/icons/rattil.png",
+      "tintColor": "#1A7B5B",
+      "category": "lifestyle",
+      "tags": [
+        "قرآن",
+        "ورد يومي",
+        "قراءة",
+        "أوفلاين"
+      ],
+      "size": 31457280,
+      "version": "4.2.0",
+      "buildVersion": "420",
+      "versionDate": "2026-12-14",
+      "downloadURL": "https://example.invalid/loda/rattil-4.2.0.ipa",
+      "sha256": null,
+      "changelogAr": "إضافة خطة الورد الأسبوعية، وتحسين وضوح الخط في الوضع الداكن.",
+      "signingNotesAr": "يتضمن موارد خطوط بترخيص مفتوح. لا تعدّل حزمة التطبيق بعد التوقيع، واستخدم شهادة تسمح بحجم الحزمة والموارد المرفقة.",
+      "minOSVersion": "16.0",
+      "maxOSVersion": null,
+      "versions": [
+        {
+          "version": "4.2.0",
+          "buildVersion": "420",
+          "date": "2026-12-14",
+          "size": 31457280,
+          "downloadURL": "https://example.invalid/loda/rattil-4.2.0.ipa",
+          "sha256": null,
+          "changelogAr": "إضافة خطة الورد الأسبوعية، وتحسين وضوح الخط في الوضع الداكن.",
+          "minOSVersion": "16.0",
+          "maxOSVersion": null
+        },
+        {
+          "version": "4.1.0",
+          "buildVersion": "410",
+          "date": "2026-11-11",
+          "size": 30932992,
+          "downloadURL": "https://example.invalid/loda/rattil-4.1.0.ipa",
+          "sha256": null,
+          "changelogAr": "حفظ آخر موضع قراءة تلقائيًا وإضافة ثلاث خلفيات هادئة.",
+          "minOSVersion": "16.0",
+          "maxOSVersion": null
+        }
+      ],
+      "isSample": true,
+      "featured": true,
+      "source": {
+        "id": "loda-samples",
+        "type": "local-manifest",
+        "name": "الكتالوج التجريبي لودا",
+        "url": "adapters/fixtures/sample-catalog.json"
+      }
+    },
+    {
+      "slug": "diyaa",
+      "name": "ضِياء",
+      "nameEn": "Diyaa",
+      "bundleIdentifier": "com.loda.sample.diyaa",
+      "developerName": "استوديو لون",
+      "subtitle": "تحرير صور سريع بلمسات دافئة.",
+      "localizedDescription": "ضِياء محرر صور خفيف يركّز على التعديلات السريعة: القص، والسطوع، وتدرّج الألوان، والمرشّحات الدافئة. يعمل دون حساب ولا يرفع صورك إلى أي خدمة، مع تصدير بجودة قابلة للاختيار إلى مكتبة الصور.",
+      "iconPath": "catalog/assets/icons/diyaa.png",
+      "tintColor": "#E85D75",
+      "category": "photo-video",
+      "tags": [
+        "صور",
+        "تحرير",
+        "مرشحات"
+      ],
+      "size": 22020096,
+      "version": "2.2.0",
+      "buildVersion": "220",
+      "versionDate": "2026-12-20",
+      "downloadURL": "https://example.invalid/loda/diyaa-2.2.0.ipa",
+      "sha256": null,
+      "changelogAr": "إضافة مرشّح «غروب»، وتحسين سرعة التصدير بدقة كاملة.",
+      "signingNotesAr": "يتطلب إذن الصور عند الاختيار اليدوي. لا يطلب الوصول الكامل إلى المكتبة إلا عند تفعيل خيار «مكتبة الصور».",
+      "minOSVersion": "16.0",
+      "maxOSVersion": null,
+      "versions": [
+        {
+          "version": "2.2.0",
+          "buildVersion": "220",
+          "date": "2026-12-20",
+          "size": 22020096,
+          "downloadURL": "https://example.invalid/loda/diyaa-2.2.0.ipa",
+          "sha256": null,
+          "changelogAr": "إضافة مرشّح «غروب»، وتحسين سرعة التصدير بدقة كاملة.",
+          "minOSVersion": "16.0",
+          "maxOSVersion": null
+        },
+        {
+          "version": "2.1.1",
+          "buildVersion": "211",
+          "date": "2026-11-23",
+          "size": 21626880,
+          "downloadURL": "https://example.invalid/loda/diyaa-2.1.1.ipa",
+          "sha256": null,
+          "changelogAr": "إصلاح اتجاه الصور الملتقطة بالكاميرا الأمامية.",
+          "minOSVersion": "16.0",
+          "maxOSVersion": null
+        },
+        {
+          "version": "2.1.0",
+          "buildVersion": "210",
+          "date": "2026-10-30",
+          "size": 21233664,
+          "downloadURL": "https://example.invalid/loda/diyaa-2.1.0.ipa",
+          "sha256": null,
+          "changelogAr": "أداة قص جديدة بنسب جاهزة للمنشورات.",
+          "minOSVersion": "16.0",
+          "maxOSVersion": null
+        }
+      ],
+      "isSample": true,
+      "featured": true,
+      "source": {
+        "id": "loda-samples",
+        "type": "local-manifest",
+        "name": "الكتالوج التجريبي لودا",
+        "url": "adapters/fixtures/sample-catalog.json"
+      }
+    },
+    {
+      "slug": "bustan",
+      "name": "بُستان",
+      "nameEn": "Bustan",
+      "bundleIdentifier": "com.loda.sample.bustan",
+      "developerName": "استوديو طين",
+      "subtitle": "مزرعة هادئة بلا مؤقّتات ولا ضغوط.",
+      "localizedDescription": "بُستان لعبة إدارة مزرعة صغيرة على وتيرة هادئة: ازرع، ورتّب، وجمّل زاويتك بلا مؤقّتات مزعجة أو مشتريات داخلية. تعمل اللعبة دون اتصال، وتحفظ تقدّمك محليًا، وتدعم اللمس بإصبع واحد.",
+      "iconPath": "catalog/assets/icons/bustan.png",
+      "tintColor": "#5FA83D",
+      "category": "games",
+      "tags": [
+        "لعبة",
+        "مزرعة",
+        "هادئة",
+        "أوفلاين"
+      ],
+      "size": 68157440,
+      "version": "1.5.0",
+      "buildVersion": "150",
+      "versionDate": "2026-12-08",
+      "downloadURL": "https://example.invalid/loda/bustan-1.5.0.ipa",
+      "sha256": null,
+      "changelogAr": "إضافة فصل الشتاء، وخمس زهور جديدة، وتحسين استهلاك البطارية.",
+      "signingNotesAr": "حزمة أكبر من 60 ميغابايت؛ استخدم اتصالًا مستقرًا عند التنزيل. لا توجد مشتريات داخلية ولا اتصال بخادم في هذه النسخة.",
+      "minOSVersion": "16.0",
+      "maxOSVersion": null,
+      "versions": [
+        {
+          "version": "1.5.0",
+          "buildVersion": "150",
+          "date": "2026-12-08",
+          "size": 68157440,
+          "downloadURL": "https://example.invalid/loda/bustan-1.5.0.ipa",
+          "sha256": null,
+          "changelogAr": "إضافة فصل الشتاء، وخمس زهور جديدة، وتحسين استهلاك البطارية.",
+          "minOSVersion": "16.0",
+          "maxOSVersion": null
+        },
+        {
+          "version": "1.4.0",
+          "buildVersion": "140",
+          "date": "2026-11-01",
+          "size": 66846720,
+          "downloadURL": "https://example.invalid/loda/bustan-1.4.0.ipa",
+          "sha256": null,
+          "changelogAr": "نظام حفظ جديد وموسيقى محيطية هادئة قابلة للكتم.",
+          "minOSVersion": "16.0",
+          "maxOSVersion": null
+        },
+        {
+          "version": "1.3.2",
+          "buildVersion": "132",
+          "date": "2026-09-19",
+          "size": 65011712,
+          "downloadURL": "https://example.invalid/loda/bustan-1.3.2.ipa",
+          "sha256": null,
+          "changelogAr": "إصلاح توقف اللعبة بعد العودة من الخلفية.",
+          "minOSVersion": "16.0",
+          "maxOSVersion": null
+        }
+      ],
+      "isSample": true,
+      "featured": false,
+      "source": {
+        "id": "loda-samples",
+        "type": "local-manifest",
+        "name": "الكتالوج التجريبي لودا",
+        "url": "adapters/fixtures/sample-catalog.json"
+      }
+    },
+    {
+      "slug": "atheer",
+      "name": "أثير",
+      "nameEn": "Atheer",
+      "bundleIdentifier": "com.loda.sample.atheer",
+      "developerName": "استوديو موج",
+      "subtitle": "مساحة دافئة لمشاركة يومياتك مع دائرتك.",
+      "localizedDescription": "أثير شبكة مصغّرة لمشاركة اللحظات مع دائرة مقربة، بلا عدّادات إعجاب ولا خوارزميات. تنشر النصوص والصور بمدة تختارها، ثم تختفي تلقائيًا. هذا الإصدار نموذج واجهة ولا يتصل بأي خادم خارجي.",
+      "iconPath": "catalog/assets/icons/atheer.png",
+      "tintColor": "#7C4DFF",
+      "category": "social",
+      "tags": [
+        "تواصل",
+        "خصوصية",
+        "يوميات"
+      ],
+      "size": 15728640,
+      "version": "0.9.0",
+      "buildVersion": "90",
+      "versionDate": "2026-12-06",
+      "downloadURL": "https://example.invalid/loda/atheer-0.9.0.ipa",
+      "sha256": null,
+      "changelogAr": "واجهة الدائرة المقربة، واختفاء تلقائي للمنشورات بعد 24 ساعة.",
+      "signingNotesAr": "نموذج واجهة فقط في هذه النسخة التجريبية. راجع سياسة الخصوصية وشفافية الخادم قبل ربط أي خدمة حقيقية.",
+      "minOSVersion": "16.0",
+      "maxOSVersion": null,
+      "versions": [
+        {
+          "version": "0.9.0",
+          "buildVersion": "90",
+          "date": "2026-12-06",
+          "size": 15728640,
+          "downloadURL": "https://example.invalid/loda/atheer-0.9.0.ipa",
+          "sha256": null,
+          "changelogAr": "واجهة الدائرة المقربة، واختفاء تلقائي للمنشورات بعد 24 ساعة.",
+          "minOSVersion": "16.0",
+          "maxOSVersion": null
+        },
+        {
+          "version": "0.8.0",
+          "buildVersion": "80",
+          "date": "2026-10-22",
+          "size": 14942208,
+          "downloadURL": "https://example.invalid/loda/atheer-0.8.0.ipa",
+          "sha256": null,
+          "changelogAr": "إضافة ردود صوتية قصيرة وتحسين دعم قارئ الشاشة.",
+          "minOSVersion": "16.0",
+          "maxOSVersion": null
+        }
+      ],
+      "isSample": true,
+      "featured": false,
+      "source": {
+        "id": "loda-samples",
+        "type": "local-manifest",
+        "name": "الكتالوج التجريبي لودا",
+        "url": "adapters/fixtures/sample-catalog.json"
+      }
+    },
+    {
+      "slug": "mistara",
+      "name": "مِسطرة",
+      "nameEn": "Mistara",
+      "bundleIdentifier": "com.loda.sample.mistara",
+      "developerName": "استوديو نقطة",
+      "subtitle": "حاسبة علمية ومحوّل وحدات في واجهة واحدة.",
+      "localizedDescription": "مِسطرة أداة يومية للمطوّرين والطلاب: حاسبة علمية بذاكرة تاريخ، ومحوّل وحدات للطول والوزن والبيانات، ومسودة معادلات تحفظ تلقائيًا. تعمل بالكامل دون اتصال وتدعم إدخال الأرقام العربية واللاتينية.",
+      "iconPath": "catalog/assets/icons/mistara.png",
+      "tintColor": "#F2A93B",
+      "category": "developer",
+      "tags": [
+        "حاسبة",
+        "وحدات",
+        "مطورين",
+        "أوفلاين"
+      ],
+      "size": 10485760,
+      "version": "1.6.0",
+      "buildVersion": "160",
+      "versionDate": "2026-12-16",
+      "downloadURL": "https://example.invalid/loda/mistara-1.6.0.ipa",
+      "sha256": null,
+      "changelogAr": "إضافة محوّل وحدات البيانات (بايت/كيلوبايت/ميغابايت)، وتحسين دقة الحاسبة.",
+      "signingNotesAr": "لا يطلب أي أذونات خاصة. يُنصح بتوقيعه بالشهادة نفسها المخصصة لتطبيقاتك الأخرى لتسهيل إدارة التحديثات.",
+      "minOSVersion": "16.0",
+      "maxOSVersion": null,
+      "versions": [
+        {
+          "version": "1.6.0",
+          "buildVersion": "160",
+          "date": "2026-12-16",
+          "size": 10485760,
+          "downloadURL": "https://example.invalid/loda/mistara-1.6.0.ipa",
+          "sha256": null,
+          "changelogAr": "إضافة محوّل وحدات البيانات (بايت/كيلوبايت/ميغابايت)، وتحسين دقة الحاسبة.",
+          "minOSVersion": "16.0",
+          "maxOSVersion": null
+        },
+        {
+          "version": "1.5.2",
+          "buildVersion": "152",
+          "date": "2026-11-08",
+          "size": 10223616,
+          "downloadURL": "https://example.invalid/loda/mistara-1.5.2.ipa",
+          "sha256": null,
+          "changelogAr": "إصلاح اتجاه المؤشر في حقل المعادلات العربية.",
+          "minOSVersion": "16.0",
+          "maxOSVersion": null
+        },
+        {
+          "version": "1.5.0",
+          "buildVersion": "150",
+          "date": "2026-10-12",
+          "size": 9961472,
+          "downloadURL": "https://example.invalid/loda/mistara-1.5.0.ipa",
+          "sha256": null,
+          "changelogAr": "إطلاق مسودة المعادلات وذاكرة التاريخ.",
+          "minOSVersion": "16.0",
+          "maxOSVersion": null
+        }
+      ],
+      "isSample": true,
+      "featured": false,
+      "source": {
+        "id": "loda-samples",
+        "type": "local-manifest",
+        "name": "الكتالوج التجريبي لودا",
+        "url": "adapters/fixtures/sample-catalog.json"
+      }
+    }
+  ]
+}

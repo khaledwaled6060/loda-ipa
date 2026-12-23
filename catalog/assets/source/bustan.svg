@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0F4D32"/><stop offset="0.55" stop-color="#2E8A43"/><stop offset="1" stop-color="#9CCB54"/></linearGradient>
+    <radialGradient id="glow" cx="0.8" cy="0.16" r="0.62"><stop offset="0" stop-color="#FFF0A6" stop-opacity="0.62"/><stop offset="1" stop-color="#FFF0A6" stop-opacity="0"/></radialGradient>
+    <linearGradient id="leafLight" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F3FFD0"/><stop offset="1" stop-color="#A8E063"/></linearGradient>
+    <linearGradient id="soil" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#173A2A"/><stop offset="1" stop-color="#2A5C3C"/></linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="16" stdDeviation="14" flood-color="#0B2E1B" flood-opacity="0.45"/></filter>
+    
+  <pattern id="stars" width="82" height="82" patternUnits="userSpaceOnUse">
+    <polygon points="41.00,18.04 44.45,32.67 57.24,24.76 49.33,37.55 63.96,41.00 49.33,44.45 57.24,57.24 44.45,49.33 41.00,63.96 37.55,49.33 24.76,57.24 32.67,44.45 18.04,41.00 32.67,37.55 24.76,24.76 37.55,32.67" fill="#FFFFFF" fill-opacity="0.05"/>
+  </pattern>
+  </defs>
+  <rect width="512" height="512" fill="url(#bg)"/>
+  <rect width="512" height="512" fill="url(#glow)"/>
+  <rect width="512" height="512" fill="url(#stars)"/>
+  <circle cx="396" cy="118" r="58" fill="#FFE680"/>
+  <circle cx="396" cy="118" r="82" fill="none" stroke="#FFE680" stroke-opacity="0.28" stroke-width="8"/>
+  <!-- hill -->
+  <path d="M0 512V418c88-52 190-40 270 8 80-46 164-44 242 0v86z" fill="url(#soil)"/>
+  <g filter="url(#shadow)">
+    <!-- stem -->
+    <path d="M252 424V262" fill="none" stroke="#FFF8E3" stroke-width="24" stroke-linecap="round"/>
+    <!-- left leaf -->
+    <path d="M252 326C172 322 114 270 102 188c84 2 144 50 150 138z" fill="#FFF8E3"/>
+    <path d="M250 322C204 284 158 236 120 206" fill="none" stroke="#2E8A43" stroke-width="8" stroke-linecap="round" stroke-opacity="0.5"/>
+    <!-- right leaf -->
+    <path d="M256 282c14-86 78-134 160-132-4 84-68 138-160 132z" fill="url(#leafLight)"/>
+    <path d="M260 278c40-40 88-80 142-112" fill="none" stroke="#2E8A43" stroke-width="8" stroke-linecap="round" stroke-opacity="0.45"/>
+    <!-- top bud -->
+    <path d="M252 250c-22-42 0-86 28-118 26 38 30 84-4 126z" fill="#FFF8E3"/>
+  </g>
+  <circle cx="366" cy="326" r="31" fill="#FF8A4C"/>
+  <path d="M366 300c8-14 24-20 38-16-4 16-18 26-38 16z" fill="#DFF5A5"/>
+  <polygon points="116.00,87.00 119.44,103.69 133.68,94.32 124.31,108.56 141.00,112.00 124.31,115.44 133.68,129.68 119.44,120.31 116.00,137.00 112.56,120.31 98.32,129.68 107.69,115.44 91.00,112.00 107.69,108.56 98.32,94.32 112.56,103.69" fill="#FFF8E3"/>
+  <polygon points="456.00,212.00 458.30,222.46 467.31,216.69 461.54,225.70 472.00,228.00 461.54,230.30 467.31,239.31 458.30,233.54 456.00,244.00 453.70,233.54 444.69,239.31 450.46,230.30 440.00,228.00 450.46,225.70 444.69,216.69 453.70,222.46" fill="#FFE680"/>
+</svg>

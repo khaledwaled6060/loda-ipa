@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 1000" width="1500" height="1000">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#081014"/><stop offset="0.55" stop-color="#0E2420"/><stop offset="1" stop-color="#153A31"/>
+    </linearGradient>
+    <radialGradient id="warm" cx="0.78" cy="0.24" r="0.62">
+      <stop offset="0" stop-color="#F5AD3E" stop-opacity="0.36"/><stop offset="1" stop-color="#F5AD3E" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="mint" cx="0.1" cy="0.88" r="0.58">
+      <stop offset="0" stop-color="#2BB6A3" stop-opacity="0.3"/><stop offset="1" stop-color="#2BB6A3" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FAD06B"/><stop offset="1" stop-color="#E7672B"/>
+    </linearGradient>
+    <linearGradient id="ink" x1="0" y1="0" x2="0.25" y2="1">
+      <stop offset="0" stop-color="#1C3035"/><stop offset="1" stop-color="#0A1013"/>
+    </linearGradient>
+    <filter id="shadow" x="-40%" y="-40%" width="180%" height="180%">
+      <feDropShadow dx="0" dy="26" stdDeviation="28" flood-color="#000000" flood-opacity="0.42"/>
+    </filter>
+    
+  <pattern id="stars" width="96" height="96" patternUnits="userSpaceOnUse">
+    <polygon points="48.00,21.12 52.04,38.24 67.01,28.99 57.76,43.96 74.88,48.00 57.76,52.04 67.01,67.01 52.04,57.76 48.00,74.88 43.96,57.76 28.99,67.01 38.24,52.04 21.12,48.00 38.24,43.96 28.99,28.99 43.96,38.24" fill="#FFFFFF" fill-opacity="0.055"/>
+  </pattern>
+  </defs>
+  <rect width="1500" height="1000" fill="url(#bg)"/>
+  <rect width="1500" height="1000" fill="url(#warm)"/>
+  <rect width="1500" height="1000" fill="url(#mint)"/>
+  <rect width="1500" height="1000" fill="url(#stars)"/>
+  <g fill="none" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="2">
+    <circle cx="1080" cy="500" r="420"/><circle cx="1080" cy="500" r="350"/>
+    <circle cx="1080" cy="500" r="290" stroke-dasharray="3 16" stroke-linecap="round" stroke-opacity="0.22"/>
+    <circle cx="1080" cy="500" r="470" stroke-opacity="0.04"/>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="108" y="278" width="242" height="242" rx="60" fill="#2BB6A3" transform="rotate(-9 229 399)"/>
+    <rect x="334" y="388" width="252" height="252" rx="62" fill="url(#gold)" transform="rotate(6 460 514)"/>
+    <rect x="182" y="508" width="230" height="230" rx="57" fill="#F4EEE2" transform="rotate(-4 297 623)"/>
+  </g>
+  <!-- abstract glyphs on floating cards -->
+  <g transform="rotate(-9 229 399)">
+    <circle cx="229" cy="399" r="54" fill="none" stroke="#06211E" stroke-width="18"/>
+    <path d="M229 369v60M199 399h60" stroke="#06211E" stroke-width="18" stroke-linecap="round"/>
+  </g>
+  <g transform="rotate(6 460 514)">
+    <path d="M460 470v88M460 470l-40 40M460 470l40 40" fill="none" stroke="#3A1B06" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M410 578h100" stroke="#3A1B06" stroke-width="20" stroke-linecap="round"/>
+  </g>
+  <g transform="rotate(-4 297 623)">
+    <polygon points="297.00,569.00 304.65,604.52 335.18,584.82 315.48,615.35 351.00,623.00 315.48,630.65 335.18,661.18 304.65,641.48 297.00,677.00 289.35,641.48 258.82,661.18 278.52,630.65 243.00,623.00 278.52,615.35 258.82,584.82 289.35,604.52" fill="#0E5F55"/>
+  </g>
+  <g filter="url(#shadow)">
+    <circle cx="1080" cy="500" r="238" fill="url(#ink)"/>
+    <circle cx="1080" cy="500" r="238" fill="none" stroke="#FFF6E3" stroke-opacity="0.24" stroke-width="4"/>
+    <circle cx="1080" cy="500" r="212" fill="none" stroke="#FFF6E3" stroke-opacity="0.18" stroke-width="3" stroke-dasharray="5 18" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(1080 500) scale(1.25) translate(-256 -256)">
+    
+  <g transform="translate(256 256) scale(1) translate(-256 -256)">
+    <path d="M168 326v18c0 33 26 50 58 50h60c32 0 58-17 58-50v-18" fill="none" stroke="#FFF6E3" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M256 160v158" fill="none" stroke="#FFF6E3" stroke-width="28" stroke-linecap="round"/>
+    <path d="M204 266l52 52 52-52" fill="none" stroke="#FFF6E3" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  </g>
+  <polygon points="1288.00,266.00 1293.74,292.14 1316.28,277.72 1301.86,300.26 1328.00,306.00 1301.86,311.74 1316.28,334.28 1293.74,319.86 1288.00,346.00 1282.26,319.86 1259.72,334.28 1274.14,311.74 1248.00,306.00 1274.14,300.26 1259.72,277.72 1282.26,292.14" fill="#2BB6A3"/>
+  <polygon points="868.00,670.00 871.44,685.69 884.97,677.03 876.31,690.56 892.00,694.00 876.31,697.44 884.97,710.97 871.44,702.31 868.00,718.00 864.56,702.31 851.03,710.97 859.69,697.44 844.00,694.00 859.69,690.56 851.03,677.03 864.56,685.69" fill="#F5AD3E"/>
+  <circle cx="1340" cy="704" r="10" fill="#FFF6E3" fill-opacity="0.8"/>
+</svg>

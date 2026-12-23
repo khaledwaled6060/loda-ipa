@@ -1,0 +1,22 @@
+{
+  "name": "loda-ipa-store",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "متجر لودا — كتالوج عربي أولا لتطبيقات iOS مع مغذيات JSON متعددة الصيغ ومولدات قابلة للتوسعة",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "aggregate": "node scripts/aggregate.mjs",
+    "build": "node scripts/build-feeds.mjs",
+    "validate": "node scripts/validate-feeds.mjs",
+    "test": "node --test",
+    "check": "npm run test && npm run validate",
+    "serve": "node scripts/serve.mjs"
+  },
+  "dependencies": {
+    "zod": "^4.6.7"
+  }
+}

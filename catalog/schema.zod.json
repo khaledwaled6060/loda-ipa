@@ -1,0 +1,974 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://loda.example/catalog/schema.zod.json",
+  "title": "مخططات كتالوج لودا الصارمة",
+  "description": "JSON Schema (Draft 2020-12) صارم للمغذيات الثلاثة: loda-master.json و loda-altstore.json و loda-feather-esign.json. يعكس مخططات Zod التنفيذية في scripts/lib/schemas.mjs. القيود العلائقية (تطابق الحقول مع versions[0]، ترتيب الإصدارات، تفرد bundle ID) يفرضها المدقق البرمجي.",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/masterDocument"
+    },
+    {
+      "$ref": "#/$defs/altstoreDocument"
+    },
+    {
+      "$ref": "#/$defs/featherEsignDocument"
+    }
+  ],
+  "$defs": {
+    "httpsUrl": {
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https://[^\\s/?#]+(?:[/?#][^\\s]*)?$",
+      "description": "رابط مطلق آمن عبر HTTPS فقط."
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$",
+      "description": "بصمة SHA-256 بأحرف hex صغيرة (64 حرفًا)."
+    },
+    "nullableSha256": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/sha256"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "dateOnly": {
+      "type": "string",
+      "format": "date",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "isoTimestamp": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,3})?(?:Z|[+-]\\d{2}:\\d{2})$"
+    },
+    "altDate": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/dateOnly"
+        },
+        {
+          "$ref": "#/$defs/isoTimestamp"
+        }
+      ],
+      "description": "تاريخ AltStore: YYYY-MM-DD أو طابع زمني ISO 8601 كامل."
+    },
+    "versionString": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "pattern": "^[0-9A-Za-z][0-9A-Za-z._+-]{0,63}$"
+    },
+    "osVersion": {
+      "type": "string",
+      "pattern": "^\\d+(?:\\.\\d+){0,2}$",
+      "description": "رقم إصدار iOS مثل 16.0 أو 27.3.1."
+    },
+    "nullableOsVersion": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/osVersion"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "tintColor": {
+      "type": "string",
+      "pattern": "^#[0-9A-Fa-f]{6}$"
+    },
+    "bundleIdentifier": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9-]+(?:\\.[A-Za-z0-9-]+)+$"
+    },
+    "identifier": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9-]+(?:\\.[A-Za-z0-9-]+)+$"
+    },
+    "relativePath": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 512,
+      "pattern": "^(?![A-Za-z][A-Za-z0-9+.-]*:)(?!/)(?!.*(?:^|/)\\.\\.(?:/|$))[A-Za-z0-9._/-]+$",
+      "description": "مسار نسبي آمن داخل المستودع بلا مخطط أو ‎..‎ أو بداية بشرطة مائلة."
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "developer",
+        "entertainment",
+        "games",
+        "lifestyle",
+        "other",
+        "photo-video",
+        "social",
+        "utilities"
+      ]
+    },
+    "size": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9007199254740991
+    },
+    "nonEmptySlug": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120,
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "masterVersion": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "version",
+        "buildVersion",
+        "date",
+        "size",
+        "downloadURL",
+        "sha256",
+        "changelogAr",
+        "minOSVersion",
+        "maxOSVersion"
+      ],
+      "properties": {
+        "version": {
+          "$ref": "#/$defs/versionString"
+        },
+        "buildVersion": {
+          "$ref": "#/$defs/versionString"
+        },
+        "date": {
+          "$ref": "#/$defs/dateOnly"
+        },
+        "size": {
+          "$ref": "#/$defs/size"
+        },
+        "downloadURL": {
+          "$ref": "#/$defs/httpsUrl"
+        },
+        "sha256": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/sha256"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "changelogAr": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 6000,
+          "pattern": "\\S"
+        },
+        "minOSVersion": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/osVersion"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "maxOSVersion": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/osVersion"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "masterSource": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "type",
+        "name",
+        "url"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/nonEmptySlug"
+        },
+        "type": {
+          "type": "string",
+          "enum": [
+            "local-manifest",
+            "json-feed",
+            "github-releases"
+          ]
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160,
+          "pattern": "\\S"
+        },
+        "url": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 2048,
+              "pattern": "\\S"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "masterApp": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "slug",
+        "name",
+        "nameEn",
+        "bundleIdentifier",
+        "developerName",
+        "subtitle",
+        "localizedDescription",
+        "iconPath",
+        "tintColor",
+        "category",
+        "tags",
+        "size",
+        "version",
+        "buildVersion",
+        "versionDate",
+        "downloadURL",
+        "sha256",
+        "changelogAr",
+        "signingNotesAr",
+        "minOSVersion",
+        "maxOSVersion",
+        "versions",
+        "isSample",
+        "featured",
+        "source"
+      ],
+      "properties": {
+        "slug": {
+          "$ref": "#/$defs/nonEmptySlug"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "pattern": "\\S"
+        },
+        "nameEn": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "pattern": "\\S"
+        },
+        "bundleIdentifier": {
+          "$ref": "#/$defs/bundleIdentifier"
+        },
+        "developerName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "pattern": "\\S"
+        },
+        "subtitle": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 220,
+          "pattern": "\\S"
+        },
+        "localizedDescription": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 6000,
+          "pattern": "\\S"
+        },
+        "iconPath": {
+          "$ref": "#/$defs/relativePath"
+        },
+        "tintColor": {
+          "$ref": "#/$defs/tintColor"
+        },
+        "category": {
+          "$ref": "#/$defs/category"
+        },
+        "tags": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 12,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 40,
+            "pattern": "\\S"
+          }
+        },
+        "size": {
+          "$ref": "#/$defs/size"
+        },
+        "version": {
+          "$ref": "#/$defs/versionString"
+        },
+        "buildVersion": {
+          "$ref": "#/$defs/versionString"
+        },
+        "versionDate": {
+          "$ref": "#/$defs/dateOnly"
+        },
+        "downloadURL": {
+          "$ref": "#/$defs/httpsUrl"
+        },
+        "sha256": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/sha256"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "changelogAr": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 6000,
+          "pattern": "\\S"
+        },
+        "signingNotesAr": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000,
+          "pattern": "\\S"
+        },
+        "minOSVersion": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/osVersion"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "maxOSVersion": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/osVersion"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "versions": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 100,
+          "items": {
+            "$ref": "#/$defs/masterVersion"
+          }
+        },
+        "isSample": {
+          "type": "boolean"
+        },
+        "featured": {
+          "type": "boolean"
+        },
+        "source": {
+          "$ref": "#/$defs/masterSource"
+        }
+      }
+    },
+    "masterMeta": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "nameEn",
+        "identifier",
+        "subtitle",
+        "description",
+        "baseUrl",
+        "websitePath",
+        "iconPath",
+        "headerPath",
+        "tintColor",
+        "locale",
+        "dir",
+        "nsfw",
+        "updatedAt",
+        "targetDevice",
+        "featuredBundleIDs",
+        "certificateNoticeAr",
+        "disclaimerAr",
+        "sourcePolicyAr"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "pattern": "\\S"
+        },
+        "nameEn": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "pattern": "\\S"
+        },
+        "identifier": {
+          "$ref": "#/$defs/identifier"
+        },
+        "subtitle": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 220,
+          "pattern": "\\S"
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 6000,
+          "pattern": "\\S"
+        },
+        "baseUrl": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://[^\\s/?#]+(?:/[^\\s?#]*[^\\s/?#])?$",
+          "description": "عنوان النشر الأساسي بصيغة HTTPS ومن دون شرطة مائلة أخيرة."
+        },
+        "websitePath": {
+          "$ref": "#/$defs/relativePath"
+        },
+        "iconPath": {
+          "$ref": "#/$defs/relativePath"
+        },
+        "headerPath": {
+          "$ref": "#/$defs/relativePath"
+        },
+        "tintColor": {
+          "$ref": "#/$defs/tintColor"
+        },
+        "locale": {
+          "const": "ar"
+        },
+        "dir": {
+          "const": "rtl"
+        },
+        "nsfw": {
+          "const": false
+        },
+        "updatedAt": {
+          "$ref": "#/$defs/isoTimestamp"
+        },
+        "targetDevice": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "model",
+            "ios"
+          ],
+          "properties": {
+            "model": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80,
+              "pattern": "\\S"
+            },
+            "ios": {
+              "$ref": "#/$defs/osVersion"
+            }
+          }
+        },
+        "featuredBundleIDs": {
+          "type": "array",
+          "maxItems": 5,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/bundleIdentifier"
+          }
+        },
+        "certificateNoticeAr": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000,
+          "pattern": "\\S"
+        },
+        "disclaimerAr": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000,
+          "pattern": "\\S"
+        },
+        "sourcePolicyAr": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000,
+          "pattern": "\\S"
+        }
+      }
+    },
+    "masterDocument": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schemaVersion",
+        "meta",
+        "apps"
+      ],
+      "properties": {
+        "schemaVersion": {
+          "const": "1.0.0"
+        },
+        "meta": {
+          "$ref": "#/$defs/masterMeta"
+        },
+        "apps": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 1000,
+          "items": {
+            "$ref": "#/$defs/masterApp"
+          }
+        }
+      }
+    },
+    "altstoreVersion": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "version",
+        "buildVersion",
+        "date",
+        "localizedDescription",
+        "downloadURL",
+        "size"
+      ],
+      "properties": {
+        "version": {
+          "$ref": "#/$defs/versionString"
+        },
+        "buildVersion": {
+          "$ref": "#/$defs/versionString"
+        },
+        "date": {
+          "$ref": "#/$defs/altDate"
+        },
+        "localizedDescription": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 6000,
+          "pattern": "\\S"
+        },
+        "downloadURL": {
+          "$ref": "#/$defs/httpsUrl"
+        },
+        "size": {
+          "$ref": "#/$defs/size"
+        },
+        "minOSVersion": {
+          "$ref": "#/$defs/osVersion"
+        },
+        "maxOSVersion": {
+          "$ref": "#/$defs/osVersion"
+        },
+        "sha256": {
+          "$ref": "#/$defs/sha256"
+        }
+      }
+    },
+    "appPermissions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "entitlements",
+        "privacy"
+      ],
+      "properties": {
+        "entitlements": {
+          "type": "array",
+          "maxItems": 100,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 300,
+            "pattern": "\\S"
+          }
+        },
+        "privacy": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 300
+          },
+          "additionalProperties": {
+            "type": "string",
+            "maxLength": 2000
+          }
+        }
+      }
+    },
+    "altstoreApp": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "bundleIdentifier",
+        "developerName",
+        "subtitle",
+        "localizedDescription",
+        "iconURL",
+        "tintColor",
+        "category",
+        "version",
+        "versionDate",
+        "downloadURL",
+        "size",
+        "versions",
+        "appPermissions"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "pattern": "\\S"
+        },
+        "bundleIdentifier": {
+          "$ref": "#/$defs/bundleIdentifier"
+        },
+        "developerName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "pattern": "\\S"
+        },
+        "subtitle": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 220,
+          "pattern": "\\S"
+        },
+        "localizedDescription": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 6000,
+          "pattern": "\\S"
+        },
+        "iconURL": {
+          "$ref": "#/$defs/httpsUrl"
+        },
+        "tintColor": {
+          "$ref": "#/$defs/tintColor"
+        },
+        "category": {
+          "$ref": "#/$defs/category"
+        },
+        "screenshots": {
+          "type": "array",
+          "maxItems": 10,
+          "items": {
+            "$ref": "#/$defs/httpsUrl"
+          }
+        },
+        "version": {
+          "$ref": "#/$defs/versionString"
+        },
+        "versionDate": {
+          "$ref": "#/$defs/altDate"
+        },
+        "downloadURL": {
+          "$ref": "#/$defs/httpsUrl"
+        },
+        "size": {
+          "$ref": "#/$defs/size"
+        },
+        "sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "versions": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 100,
+          "items": {
+            "$ref": "#/$defs/altstoreVersion"
+          }
+        },
+        "appPermissions": {
+          "$ref": "#/$defs/appPermissions"
+        },
+        "beta": {
+          "type": "boolean"
+        }
+      }
+    },
+    "altstoreNews": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "title",
+        "identifier",
+        "caption",
+        "date"
+      ],
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160,
+          "pattern": "\\S"
+        },
+        "identifier": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "pattern": "\\S"
+        },
+        "caption": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000,
+          "pattern": "\\S"
+        },
+        "date": {
+          "$ref": "#/$defs/altDate"
+        },
+        "tintColor": {
+          "$ref": "#/$defs/tintColor"
+        },
+        "imageURL": {
+          "$ref": "#/$defs/httpsUrl"
+        },
+        "url": {
+          "$ref": "#/$defs/httpsUrl"
+        },
+        "appID": {
+          "$ref": "#/$defs/bundleIdentifier"
+        }
+      }
+    },
+    "altstoreDocument": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "subtitle",
+        "description",
+        "identifier",
+        "sourceURL",
+        "website",
+        "iconURL",
+        "headerURL",
+        "tintColor",
+        "nsfw",
+        "featuredApps",
+        "apps",
+        "news"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "pattern": "\\S"
+        },
+        "subtitle": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 220,
+          "pattern": "\\S"
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 6000,
+          "pattern": "\\S"
+        },
+        "identifier": {
+          "$ref": "#/$defs/identifier"
+        },
+        "sourceURL": {
+          "$ref": "#/$defs/httpsUrl"
+        },
+        "website": {
+          "$ref": "#/$defs/httpsUrl"
+        },
+        "iconURL": {
+          "$ref": "#/$defs/httpsUrl"
+        },
+        "headerURL": {
+          "$ref": "#/$defs/httpsUrl"
+        },
+        "tintColor": {
+          "$ref": "#/$defs/tintColor"
+        },
+        "nsfw": {
+          "const": false
+        },
+        "featuredApps": {
+          "type": "array",
+          "maxItems": 5,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/bundleIdentifier"
+          }
+        },
+        "apps": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 1000,
+          "items": {
+            "$ref": "#/$defs/altstoreApp"
+          }
+        },
+        "news": {
+          "type": "array",
+          "maxItems": 50,
+          "items": {
+            "$ref": "#/$defs/altstoreNews"
+          }
+        }
+      }
+    },
+    "featherEsignApp": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "bundleID",
+        "version",
+        "category",
+        "categoryAr",
+        "sizeBytes",
+        "sha256",
+        "downloadURL",
+        "iconURL",
+        "changelogAr",
+        "signingNotesAr"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "pattern": "\\S"
+        },
+        "bundleID": {
+          "$ref": "#/$defs/bundleIdentifier"
+        },
+        "version": {
+          "$ref": "#/$defs/versionString"
+        },
+        "category": {
+          "$ref": "#/$defs/category"
+        },
+        "categoryAr": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "pattern": "\\S"
+        },
+        "sizeBytes": {
+          "$ref": "#/$defs/size"
+        },
+        "sha256": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/sha256"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "downloadURL": {
+          "$ref": "#/$defs/httpsUrl"
+        },
+        "iconURL": {
+          "$ref": "#/$defs/httpsUrl"
+        },
+        "changelogAr": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 6000,
+          "pattern": "\\S"
+        },
+        "signingNotesAr": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000,
+          "pattern": "\\S"
+        }
+      }
+    },
+    "featherEsignDocument": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "format",
+        "formatVersion",
+        "repoName",
+        "repoIdentifier",
+        "updatedAt",
+        "sourceURL",
+        "website",
+        "iconURL",
+        "apps"
+      ],
+      "properties": {
+        "format": {
+          "const": "loda-feather-esign"
+        },
+        "formatVersion": {
+          "const": "1.0.0"
+        },
+        "repoName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "pattern": "\\S"
+        },
+        "repoIdentifier": {
+          "$ref": "#/$defs/identifier"
+        },
+        "updatedAt": {
+          "$ref": "#/$defs/isoTimestamp"
+        },
+        "sourceURL": {
+          "$ref": "#/$defs/httpsUrl"
+        },
+        "website": {
+          "$ref": "#/$defs/httpsUrl"
+        },
+        "iconURL": {
+          "$ref": "#/$defs/httpsUrl"
+        },
+        "apps": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 1000,
+          "items": {
+            "$ref": "#/$defs/featherEsignApp"
+          }
+        }
+      }
+    }
+  }
+}
